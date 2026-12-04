@@ -22,8 +22,8 @@ const PASSAGES = {
   terre: { kind: "sprites", loop: 24, cycle: 4, end: 4.35, dive: 3.55 },
   // Désactivé (Cantin, 2026-10-13) : le Hublot plonge tout de suite, sans traverser les nuages.
   avion: { kind: "clip", loop: 8, starts: 8, dive: 1.35, off: true },
-  // Le dirigeable s'éloigne au-dessus de la mer, vers le haut à droite : on plonge là où il disparaît.
-  // origin : là où la ville de l'île (ses tours) finit sa course, le point que vise la caméra ; on y plonge.
+  // Le train accélère sur sa boucle, et l'on descend sur sa ville. origin : là où elle finit sa course, le point que
+  // vise la caméra ; on y plonge.
   ile: { kind: "clip", loop: 8, starts: 8, dive: 1.35, origin: [0.35, 0, 0.1] },
   paris: { kind: "clip", loop: 4, starts: 8, dive: 1.2 },
   monuments: { kind: "clip", loop: 4, starts: 8, dive: 1.35, origin: [1.3, 2.35, -6] },
@@ -456,39 +456,34 @@ clipPassage("avion", (M, g, { clouds, sky }) => {
   };
 });
 
-// ——— 011 → 002 : on descend sur la ville de l'île, et l'on arrive dans Paris ———
-// L'île grandit autour de ses tours, comme si la caméra y descendait (une île agrandie autour d'un point, c'est la
-// caméra qui s'en approche), pendant que le dirigeable fait demi-tour et glisse au-dessus de la ville ; le voyage
-// plonge ensuite sur la ville, vers Paris vu du ciel (Cantin, 4 décembre 2026 : « zoom sur la ville et on est dans
-// Paris »).
-clipPassage("ile", (M, g, { airship, AIR_AT, AIR_YAW, city }) => {
+// ——— 011 → 002 : on suit le train, on descend sur sa ville, et l'on arrive dans le Paris du métro ———
+// L'île grandit autour de la ville du train (l'usine, la gare, les maisons ouvrières), comme si la caméra y descendait
+// (une île agrandie autour d'un point, c'est la caméra qui s'en approche) ; le train de laiton accélère sur sa boucle,
+// sa vapeur derrière lui. Le voyage plonge ensuite sur la ville, vers Paris vu du ciel et sa rame de métro (Cantin,
+// 4 décembre 2026 : « suivre le train et zoomer sur la ville du train, ça fait un meilleur lien avec le projet métro »).
+clipPassage("ile", (M, g, { placeTrain, placeSteam, town }) => {
   const ZOOM = 2.4;
   // Là où la ville finit sa course : au milieu de la vue (le point que vise la caméra).
   const AIM = new THREE.Vector3(...PASSAGES.ile.origin);
-  // Le dirigeable passe derrière les tours et continue au loin, vers Paris : il sort par le haut de l'image
-  // avant la fin, et la ville reste seule quand on y plonge.
-  const head = new THREE.Vector3(Math.cos(AIR_YAW), 0, -Math.sin(AIR_YAW));
-  const behind = city.clone().add(new THREE.Vector3(0.35, 0.2, -0.28));
-  const away = city.clone().add(new THREE.Vector3(-0.2, 0.45, -1.3));
-  const fly = arcLength(bezier3(AIR_AT.clone(), AIR_AT.clone().addScaledVector(head, 0.35).add(new THREE.Vector3(0, 0.05, -0.25)), behind, away));
-  const prop = airship.userData.prop;
-  return (t) => {
+  // Le train fait un tour par boucle ; il va jusqu'à trois fois plus vite en ACC secondes.
+  const LAP = PASSAGES.ile.loop, ACC = 1.2, FAST = 2;
+  return (t, phi0) => {
     // L'île grandit autour de la ville, de plus en plus vite, et la ville glisse au milieu de la vue : elle y est
     // quand le voyage plonge (dive), et l'on continue de s'en approcher pendant le plongeon.
     const k = 1 + ZOOM * Math.pow(span(t, 0.05, 2.2), 1.7);
-    const c = city.clone().lerp(AIM, ease.inOut(span(t, 0.05, PASSAGES.ile.dive)));
+    const c = town.clone().lerp(AIM, ease.inOut(span(t, 0.05, PASSAGES.ile.dive)));
     g.scale.setScalar(k);
-    g.position.copy(c).addScaledVector(city, -k);
-    // Le dirigeable part de sa place dans la boucle ; l'écart au chemin s'efface en une demi-seconde.
-    const from = airship.position.clone().sub(AIR_AT);
-    const yaw0 = airship.rotation.y;
-    // Il part en douceur et accélère en s'éloignant.
-    const s = span(t, 0.05, 2.0);
-    const d = fly.L * s * (1 + s) / 2;
-    const dir = fly.dirAlong(Math.max(0.02, d));
-    airship.position.copy(fly.along(d)).addScaledVector(from, 1 - ease.inOut(span(t, 0, 0.5)));
-    airship.rotation.set(0, mix(yaw0, Math.atan2(-dir.z, dir.x), ease.inOut(span(t, 0, 0.6))), -0.1 * Math.sin(Math.PI * span(t, 0.1, 1.2)));
-    prop.rotation.x += 30 * t * t;
+    g.position.copy(c).addScaledVector(town, -k);
+    // La locomotive, s secondes après le départ (avant : à la vitesse de la boucle), là où la boucle l'avait mise.
+    const u0 = phi0 / (Math.PI * 2);
+    const uAt = (s) => {
+      if (s <= 0) return u0 + s / LAP;
+      const x = Math.min(s, ACC);
+      return u0 + (s + FAST * (x ** 3 / (3 * ACC * ACC) + Math.max(0, s - ACC))) / LAP;
+    };
+    placeTrain(uAt(t));
+    // Les départs tombent sur des secondes rondes de la boucle : la vapeur reprend où elle en était.
+    placeSteam(t, uAt);
   };
 });
 

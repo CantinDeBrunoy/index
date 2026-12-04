@@ -89,8 +89,8 @@ const BOXES = {
   depart: [0.06, 0.1, 0.76, 0.66],
   terre: [0.22, 0.06, 0.94, 0.92],
   avion: [0.24, -0.04, 0.8, 1.02],
-  // L'île : ses six âges et le dirigeable, à droite.
-  ile: [0.15, 0.14, 0.96, 0.86],
+  // L'île : ses six âges, de la côte gauche à la côte droite.
+  ile: [0.06, 0.16, 0.92, 0.84],
   paris: [0.12, 0.1, 0.96, 0.94],
   // Visit Match : plus de marge autour de la tour et de l'arc (Cantin trouvait l'escale encore trop serrée).
   monuments: [0.09, -0.04, 0.91, 1.0],

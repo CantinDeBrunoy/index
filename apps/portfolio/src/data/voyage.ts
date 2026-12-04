@@ -28,7 +28,7 @@ export const STOPS: Stop[] = [
   { slug: "galactic-escape", code: "GLX", scene: "espace", bg: "#0b0c14", palette: "night", spot: [66.2, 21.7], spotMobile: [83.9, 34.6] },
   { slug: "magellan", code: "MGL", scene: "terre", bg: "#10131c", palette: "night", spot: [83, 43.8], spotMobile: [82.1, 46.4] },
   { slug: "hublot", code: "HBL", scene: "avion", bg: "#dce9f0", palette: "day", spot: [52.9, 56], spotMobile: [51, 56.4] },
-  { slug: "ceionia", code: "CEI", scene: "ile", bg: "#75b8b1", palette: "lagon", spot: [85, 32.6], spotMobile: [83.2, 37.1] },
+  { slug: "ceionia", code: "CEI", scene: "ile", bg: "#75b8b1", palette: "lagon", spot: [49.7, 53.6], spotMobile: [50.9, 52.5] },
   { slug: "metro-pathfinder", code: "MTR", scene: "paris", bg: "#dce3ea", palette: "day", spot: [79.5, 55.7], spotMobile: [77.9, 52.2] },
   { slug: "visit-match", code: "VSM", scene: "monuments", bg: "#e0e8da", palette: "day", spot: [68.2, 57], spotMobile: [71.7, 56.2] },
   { slug: "gym-picker", code: "GYM", scene: "route", bg: "#f2dfd3", palette: "day", spot: [53.4, 70.3], spotMobile: [52.2, 59.3] },
@@ -89,10 +89,10 @@ export const STOP_TEXTS: Record<Lang, Record<string, StopText>> = {
     },
     ceionia: {
       place: "L'île sous les nuages",
-      alt: "L'île sous les nuages : sur la mer turquoise, les six âges du jeu côte à côte, des huttes autour du feu au pied du volcan jusqu'à la fusée sur son pas de tir, en passant par le temple, le château et son moulin, l'usine et son train, les tours et les éoliennes, la ville sous son dôme ; au-dessus de la mer, un dirigeable de laiton.",
+      alt: "L'île sous les nuages : sur la mer turquoise, les six âges du jeu côte à côte, des huttes autour du feu au pied du volcan jusqu'à la fusée sur son pas de tir, en passant par le temple, le château sur sa colline et son moulin, la ville du train avec son usine et sa gare, les tours et les éoliennes, la ville sous son dôme ; un train de laiton fait le tour de l'usine en crachant sa vapeur.",
       kind: "Jeu 3D · 2026 · En ligne",
       pitch: "Un jeu de gestion dans le navigateur. On fait grandir un village à travers six âges, de la Préhistoire jusqu'à la fusée qui part coloniser une autre planète.",
-      cta: "Suivre le dirigeable",
+      cta: "Suivre le train",
     },
     "metro-pathfinder": {
       place: "Paris vu du ciel",
@@ -169,10 +169,10 @@ export const STOP_TEXTS: Record<Lang, Record<string, StopText>> = {
     },
     ceionia: {
       place: "The island below the clouds",
-      alt: "The island below the clouds: on the turquoise sea, the game's six ages side by side, from the huts around the fire at the foot of the volcano to the rocket on its launch pad, by way of the temple, the castle and its windmill, the factory and its train, the towers and the wind turbines, the city under its dome; above the sea, a brass airship.",
+      alt: "The island below the clouds: on the turquoise sea, the game's six ages side by side, from the huts around the fire at the foot of the volcano to the rocket on its launch pad, by way of the temple, the castle on its hill and its windmill, the railway town with its factory and station, the towers and the wind turbines, the city under its dome; a brass train circles the factory, puffing steam.",
       kind: "3D game · 2026 · Live",
       pitch: "A management game in the browser. You grow a village through six ages, from prehistory to the rocket that leaves to settle another planet.",
-      cta: "Follow the airship",
+      cta: "Follow the train",
     },
     "metro-pathfinder": {
       place: "Paris from above",
