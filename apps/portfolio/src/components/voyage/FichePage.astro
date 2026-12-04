@@ -102,7 +102,7 @@ const up = embedded ? "" : undefined;
           </div>
         </div>
 
-        <div class="hero__scene" data-scene-video role="img" aria-label={text.alt}>
+        <div class:list={["hero__scene", { "hero__scene--fondu": stop.scene === "ile" }]} data-scene-video role="img" aria-label={text.alt}>
           <script is:inline>
             document.currentScript.parentElement.classList.add("js");
           </script>
@@ -475,6 +475,18 @@ const up = embedded ? "" : undefined;
     aspect-ratio: 16 / 9;
     overflow: hidden;
     border-radius: var(--radius-l);
+  }
+  /* L'île de Ceionia : ses nuages passent les bords de l'image. Ils s'y effacent au lieu d'y être coupés net, et
+     la scène se fond dans le fond de l'en-tête, de la couleur de sa mer. */
+  .hero__scene--fondu {
+    -webkit-mask-image:
+      linear-gradient(to right, transparent, #000 8%, #000 92%, transparent),
+      linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, transparent, #000 8%, #000 92%, transparent),
+      linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+    mask-composite: intersect;
   }
   .hero__scene video,
   .hero__scene img {

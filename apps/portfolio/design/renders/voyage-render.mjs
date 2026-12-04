@@ -17,7 +17,7 @@ const { chromium } = createRequire(pathToFileURL(join(process.env.REPO_DIR, "pac
 const MODE = process.env.MODE ?? "shot";
 const ACCENT = 0xb08a4f;
 const BG = {
-  espace: "#0B0C14", depart: "#0B0C14", terre: "#10131C", avion: "#DCE9F0", ile: "#74B7AF", paris: "#DCE3EA", monuments: "#E0E8DA",
+  espace: "#0B0C14", depart: "#0B0C14", terre: "#10131C", avion: "#DCE9F0", ile: "#75B8B1", paris: "#DCE3EA", monuments: "#E0E8DA",
   route: "#F2DFD3", maison: "#F1E7DA", salon: "#F3D5B5", tonalliA: "#D8C2C6", tonalliB: "#D8C2C6", calendrier: "#D8C2C6",
   passeport: "#0E1018", dossiers: "#E6D5B8", bagage: "#121522", astronaute: "#0B0C14",
   "dossiers-ferme": "#E6D5B8",

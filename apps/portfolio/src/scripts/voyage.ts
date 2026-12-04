@@ -23,7 +23,7 @@ import { leaveVoyage, prepareExit, resetExit } from "./voyage-sortie";
 const LEAVE_MS = 750;
 const LEAVE_SOFT_MS = 400;
 const SETTLE_MS = 1250;
-const PALETTES = ["night", "day", "dusk", "kraft"];
+const PALETTES = ["night", "day", "dusk", "kraft", "lagon"];
 
 interface Texts {
   announce: string;

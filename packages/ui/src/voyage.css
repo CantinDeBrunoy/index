@@ -1,6 +1,6 @@
 /*
- * Charte du voyage : la typographie, le laiton et quatre palettes.
- * Une palette s'applique à un bloc par sa classe (.pal-night, .pal-day, .pal-dusk, .pal-kraft) ;
+ * Charte du voyage : la typographie, le laiton et cinq palettes.
+ * Une palette s'applique à un bloc par sa classe (.pal-night, .pal-day, .pal-dusk, .pal-kraft, .pal-lagon) ;
  * les composants ne lisent que ses variables : --ink, --muted, --card, --line, --brass,
  * --brass-text (le laiton des petits textes, assez contrasté), --halo (l'anneau autour des points
  * cliquables) et --on-brass (le texte posé sur le laiton).
@@ -59,6 +59,20 @@
   --line: #e3d8c8;
   --brass: #b08a4f;
   --brass-text: #84652f;
+  --halo: rgba(251, 247, 240, 0.72);
+  --on-brass: #241e18;
+}
+
+/* Le lagon (Ceionia, la mer turquoise de l'île) : un fond moyen, ni clair ni sombre. Le laiton clair de la nuit
+   pour le bouton, qui se détache du turquoise (le laiton du jour y tournait au brun) ; un gris et un laiton
+   des petits textes bien plus sombres, 4,8:1 au moins sur le turquoise (#75b8b1) comme sur les cartes. */
+.pal-lagon {
+  --ink: #241e18;
+  --muted: #433b33;
+  --card: #fbf7f0;
+  --line: #e3d8c8;
+  --brass: #d9b475;
+  --brass-text: #4d3818;
   --halo: rgba(251, 247, 240, 0.72);
   --on-brass: #241e18;
 }

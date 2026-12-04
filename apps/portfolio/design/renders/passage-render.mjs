@@ -23,7 +23,7 @@ const sharp = createRequire(pathToFileURL(join(site, "package.json")))("sharp");
 const { chromium } = createRequire(pathToFileURL(join(repo, "package.json")))("playwright-core");
 const MODE = process.env.MODE ?? "data";
 // Les fonds et le cadrage du téléphone : ceux des boucles (BG et BOXES dans voyage-render.mjs).
-const BG = { espace: "#0B0C14", terre: "#10131C", avion: "#DCE9F0", ile: "#74B7AF", paris: "#DCE3EA", monuments: "#E0E8DA", route: "#F2DFD3", maison: "#F1E7DA", salon: "#F3D5B5", calendrier: "#D8C2C6" };
+const BG = { espace: "#0B0C14", terre: "#10131C", avion: "#DCE9F0", ile: "#75B8B1", paris: "#DCE3EA", monuments: "#E0E8DA", route: "#F2DFD3", maison: "#F1E7DA", salon: "#F3D5B5", calendrier: "#D8C2C6" };
 const BOXES = {
   espace: [0.06, 0.1, 0.76, 0.66],
   terre: [0.22, 0.06, 0.94, 0.92],

@@ -1059,8 +1059,10 @@ function ileScene(M) {
   const cream = new THREE.Color(0xf1ece4);
   // Des teintes franches, pour que l'argile crème des bâtiments se détache (« trop clair sur clair », Cantin,
   // 4 décembre 2026) : la mer un turquoise plus soutenu que l'accent, l'herbe un vert moyen, les arbres un vert sombre.
+  // La mer est mate : un reflet du soleil l'éclaircissait en haut de l'image, et la scène se détachait du fond
+  // uni de la fiche comme un cadre (Cantin, 4 décembre 2026). Mate, ses bords ont partout la couleur du fond.
   const SEA = 0x5f958f;
-  const sea = tinted(SEA, 0.34);
+  const sea = tinted(SEA, 1);
   const shallow = tinted(new THREE.Color(SEA).lerp(cream, 0.4).getHex(), 0.5);
   const grass = tinted(0x88a974, 0.85);
   const lawn = tinted(0xa6c38c, 0.85);

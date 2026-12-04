@@ -8,7 +8,7 @@
 import type { Project } from "@index/projects";
 import { inWords, NBSP, type Lang } from "../i18n/voyage";
 
-export type Palette = "night" | "day" | "dusk" | "kraft";
+export type Palette = "night" | "day" | "dusk" | "kraft" | "lagon";
 
 export interface Stop {
   /** Le projet de l'escale (slug de @index/projects). */
@@ -28,7 +28,7 @@ export const STOPS: Stop[] = [
   { slug: "galactic-escape", code: "GLX", scene: "espace", bg: "#0b0c14", palette: "night", spot: [66.2, 21.7], spotMobile: [83.9, 34.6] },
   { slug: "magellan", code: "MGL", scene: "terre", bg: "#10131c", palette: "night", spot: [83, 43.8], spotMobile: [82.1, 46.4] },
   { slug: "hublot", code: "HBL", scene: "avion", bg: "#dce9f0", palette: "day", spot: [52.9, 56], spotMobile: [51, 56.4] },
-  { slug: "ceionia", code: "CEI", scene: "ile", bg: "#74b7af", palette: "day", spot: [85, 32.6], spotMobile: [83.2, 37.1] },
+  { slug: "ceionia", code: "CEI", scene: "ile", bg: "#75b8b1", palette: "lagon", spot: [85, 32.6], spotMobile: [83.2, 37.1] },
   { slug: "metro-pathfinder", code: "MTR", scene: "paris", bg: "#dce3ea", palette: "day", spot: [79.5, 55.7], spotMobile: [77.9, 52.2] },
   { slug: "visit-match", code: "VSM", scene: "monuments", bg: "#e0e8da", palette: "day", spot: [68.2, 57], spotMobile: [71.7, 56.2] },
   { slug: "gym-picker", code: "GYM", scene: "route", bg: "#f2dfd3", palette: "day", spot: [53.4, 70.3], spotMobile: [52.2, 59.3] },
