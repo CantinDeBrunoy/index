@@ -23,7 +23,8 @@ const PASSAGES = {
   // Désactivé (Cantin, 2026-10-13) : le Hublot plonge tout de suite, sans traverser les nuages.
   avion: { kind: "clip", loop: 8, starts: 8, dive: 1.35, off: true },
   // Le dirigeable s'éloigne au-dessus de la mer, vers le haut à droite : on plonge là où il disparaît.
-  ile: { kind: "clip", loop: 8, starts: 8, dive: 1.35, origin: [3.2, 1.2, -1.9] },
+  // origin : là où la ville de l'île (ses tours) finit sa course, le point que vise la caméra ; on y plonge.
+  ile: { kind: "clip", loop: 8, starts: 8, dive: 1.35, origin: [0.35, 0, 0.1] },
   paris: { kind: "clip", loop: 4, starts: 8, dive: 1.2 },
   monuments: { kind: "clip", loop: 4, starts: 8, dive: 1.35, origin: [1.3, 2.35, -6] },
   route: { kind: "clip", loop: 8, starts: 8, dive: 1.4 },
@@ -455,25 +456,38 @@ clipPassage("avion", (M, g, { clouds, sky }) => {
   };
 });
 
-// ——— 011 → 002 : le dirigeable part vers Paris ———
-// Il tourne le nez vers le large, son hélice s'emballe, et il file au-dessus de la mer en prenant de la hauteur,
-// jusqu'à se fondre au loin ; on plonge alors vers Paris, là où il a disparu.
-clipPassage("ile", (M, g, { airship, AIR_AT, AIR_YAW }) => {
-  const ARRIVE = 1.8;
-  const end = new THREE.Vector3(...PASSAGES.ile.origin);
+// ——— 011 → 002 : on descend sur la ville de l'île, et l'on arrive dans Paris ———
+// L'île grandit autour de ses tours, comme si la caméra y descendait (une île agrandie autour d'un point, c'est la
+// caméra qui s'en approche), pendant que le dirigeable fait demi-tour et glisse au-dessus de la ville ; le voyage
+// plonge ensuite sur la ville, vers Paris vu du ciel (Cantin, 4 décembre 2026 : « zoom sur la ville et on est dans
+// Paris »).
+clipPassage("ile", (M, g, { airship, AIR_AT, AIR_YAW, city }) => {
+  const ZOOM = 2.4;
+  // Là où la ville finit sa course : au milieu de la vue (le point que vise la caméra).
+  const AIM = new THREE.Vector3(...PASSAGES.ile.origin);
+  // Le dirigeable passe derrière les tours et continue au loin, vers Paris : il sort par le haut de l'image
+  // avant la fin, et la ville reste seule quand on y plonge.
   const head = new THREE.Vector3(Math.cos(AIR_YAW), 0, -Math.sin(AIR_YAW));
-  const fly = arcLength(bezier3(AIR_AT.clone(), AIR_AT.clone().addScaledVector(head, 0.9).add(new THREE.Vector3(0, 0.08, 0)), end.clone().add(new THREE.Vector3(-0.35, -0.12, 0.8)), end));
+  const behind = city.clone().add(new THREE.Vector3(0.35, 0.2, -0.28));
+  const away = city.clone().add(new THREE.Vector3(-0.2, 0.45, -1.3));
+  const fly = arcLength(bezier3(AIR_AT.clone(), AIR_AT.clone().addScaledVector(head, 0.35).add(new THREE.Vector3(0, 0.05, -0.25)), behind, away));
   const prop = airship.userData.prop;
   return (t) => {
-    // Sa place dans la boucle au départ (posée par la scène) : l'écart au chemin s'efface en une demi-seconde.
+    // L'île grandit autour de la ville, de plus en plus vite, et la ville glisse au milieu de la vue : elle y est
+    // quand le voyage plonge (dive), et l'on continue de s'en approcher pendant le plongeon.
+    const k = 1 + ZOOM * Math.pow(span(t, 0.05, 2.2), 1.7);
+    const c = city.clone().lerp(AIM, ease.inOut(span(t, 0.05, PASSAGES.ile.dive)));
+    g.scale.setScalar(k);
+    g.position.copy(c).addScaledVector(city, -k);
+    // Le dirigeable part de sa place dans la boucle ; l'écart au chemin s'efface en une demi-seconde.
     const from = airship.position.clone().sub(AIR_AT);
     const yaw0 = airship.rotation.y;
-    const f = span(t, 0.05, ARRIVE);
-    const d = fly.L * Math.pow(f, 1.8);
+    // Il part en douceur et accélère en s'éloignant.
+    const s = span(t, 0.05, 2.0);
+    const d = fly.L * s * (1 + s) / 2;
     const dir = fly.dirAlong(Math.max(0.02, d));
     airship.position.copy(fly.along(d)).addScaledVector(from, 1 - ease.inOut(span(t, 0, 0.5)));
-    airship.rotation.set(0, mix(yaw0, Math.atan2(-dir.z, dir.x), ease.inOut(span(t, 0, 0.55))), 0.12 * ease.inOut(span(t, 0.15, 0.7)));
-    airship.scale.setScalar(0.92 * (1 - 0.7 * ease.in(span(t, 0.9, ARRIVE))));
+    airship.rotation.set(0, mix(yaw0, Math.atan2(-dir.z, dir.x), ease.inOut(span(t, 0, 0.6))), -0.1 * Math.sin(Math.PI * span(t, 0.1, 1.2)));
     prop.rotation.x += 30 * t * t;
   };
 });

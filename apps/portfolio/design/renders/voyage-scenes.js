@@ -1057,11 +1057,16 @@ function ileScene(M) {
   const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
   const tint = new THREE.Color(TINT.ile);
   const cream = new THREE.Color(0xf1ece4);
-  const sea = tinted(TINT.ile, 0.34);
-  const shallow = tinted(tint.clone().lerp(cream, 0.38).getHex(), 0.5);
-  const grass = tinted(tint.clone().lerp(cream, 0.5).getHex(), 0.85);
-  const lawn = tinted(tint.clone().lerp(cream, 0.4).getHex(), 0.85);
-  const leaf = tinted(tint.clone().multiplyScalar(0.78).getHex(), 0.78);
+  // Des teintes franches, pour que l'argile crème des bâtiments se détache (« trop clair sur clair », Cantin,
+  // 4 décembre 2026) : la mer un turquoise plus soutenu que l'accent, l'herbe un vert moyen, les arbres un vert sombre.
+  const SEA = 0x5f958f;
+  const sea = tinted(SEA, 0.34);
+  const shallow = tinted(new THREE.Color(SEA).lerp(cream, 0.4).getHex(), 0.5);
+  const grass = tinted(0x88a974, 0.85);
+  const lawn = tinted(0xa6c38c, 0.85);
+  const wheat = tinted(0xd8c27e, 0.85);
+  const leaf = tinted(0x4e7d5f, 0.78);
+  const accent = tinted(tint.getHex(), 0.7);
   const sand = tinted(0xeadfc6, 0.85);
   const road = tinted(0xd9cdb6, 0.85);
   const crater = tinted(0xa89a88, 0.9);
@@ -1203,7 +1208,7 @@ function ileScene(M) {
   for (const [x, z] of [[-0.045, -0.045], [0.045, -0.045], [-0.045, 0.045], [0.045, 0.045]]) put(castle, mesh(new THREE.BoxGeometry(0.03, 0.03, 0.03), M.clay), x, 0.265, z);
   put(castle, mesh(new THREE.CylinderGeometry(0.003, 0.003, 0.14, 6), M.ink), 0, 0.32, 0);
   const flag = put(castle, new THREE.Group(), 0, 0.37, 0);
-  put(flag, mesh(new RoundedBoxGeometry(0.07, 0.04, 0.004, 1, 0.002), leaf), 0.036, 0, 0);
+  put(flag, mesh(new RoundedBoxGeometry(0.07, 0.04, 0.004, 1, 0.002), accent), 0.036, 0, 0);
   castle.rotation.y = 0.2;
   const keepHolder = at(new THREE.Group(), mound[0], mound[1], TOP);
   keepHolder.add(castle);
@@ -1344,7 +1349,7 @@ function ileScene(M) {
   reserve(...pad, 0.36);
   const launch = new THREE.Group();
   put(launch, mesh(new THREE.CylinderGeometry(0.17, 0.19, 0.03, 24), M.clay2), 0, 0.015, 0);
-  put(launch, colonyRocket(M, leaf, 0.52), 0, 0.03, 0);
+  put(launch, colonyRocket(M, accent, 0.52), 0, 0.03, 0);
   put(launch, box(0.035, 0.5, 0.035, M.clay2, 0.004), 0.11, 0.25, -0.03);
   put(launch, box(0.07, 0.012, 0.012, M.clay2, 0.003), 0.075, 0.38, -0.02);
   at(launch, ...pad);
@@ -1360,7 +1365,7 @@ function ileScene(M) {
   // — Les champs, la ferme ; les bois —
   const fields = [-1.02, 0.78];
   reserve(fields[0] + 0.08, fields[1] + 0.05, 0.5);
-  const fieldMats = [sand, lawn, M.clay2, lawn, sand, M.clay2];
+  const fieldMats = [wheat, lawn, M.clay2, lawn, wheat, sand];
   for (let i = 0; i < 6; i++) {
     const f = box(0.2, 0.012, 0.15, fieldMats[i], 0.003);
     f.rotation.y = 0.12;
@@ -1470,7 +1475,8 @@ function ileScene(M) {
       c.scale.set(s * k, s * 0.5 * k, s * k);
     }
   };
-  g.userData.parts = { airship: ship, AIR_AT, AIR_YAW, clouds };
+  // city : le cœur de la ville moderne, au milieu de ses tours et à mi-hauteur (le passage y descend).
+  g.userData.parts = { airship: ship, AIR_AT, AIR_YAW, clouds, city: new THREE.Vector3(1.25, TOP + 0.3, -0.72) };
   g.userData.camera = { pos: [0.75, 5.4, 4.9], target: [0.35, 0, 0.1], fov: 34 };
   return g;
 }
