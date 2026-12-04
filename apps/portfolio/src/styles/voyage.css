@@ -112,7 +112,8 @@ a {
   color: var(--card);
 }
 
-/* Le bouton de laiton : l'action principale d'un écran (ouvrir l'app, décoller…). */
+/* Le bouton de laiton : l'action principale d'un écran (ouvrir l'app, décoller…). Le même laiton clair sur
+   toutes les pages (--brass-button), quelle que soit leur palette. */
 .go {
   display: inline-flex;
   align-items: center;
@@ -121,7 +122,7 @@ a {
   padding: 0 26px;
   border: 0;
   border-radius: var(--radius-pill);
-  background: var(--brass);
+  background: var(--brass-button);
   color: var(--on-brass);
   font: inherit;
   font-size: 16px;

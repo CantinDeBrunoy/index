@@ -3,7 +3,8 @@
  * Une palette s'applique à un bloc par sa classe (.pal-night, .pal-day, .pal-dusk, .pal-kraft, .pal-lagon) ;
  * les composants ne lisent que ses variables : --ink, --muted, --card, --line, --brass,
  * --brass-text (le laiton des petits textes, assez contrasté), --halo (l'anneau autour des points
- * cliquables) et --on-brass (le texte posé sur le laiton).
+ * cliquables) et --on-brass (le texte posé sur le laiton). Le bouton de laiton, lui, a la même couleur
+ * partout : --brass-button.
  */
 
 :root {
@@ -19,6 +20,11 @@
   --radius-m: 16px;
   --radius-l: 20px;
   --radius-pill: 999px;
+
+  /* Le bouton de laiton (.go) : un seul laiton clair sur toutes les pages, de jour comme de nuit (Cantin,
+     4 décembre 2026 : il paraissait plus ou moins clair selon la page). L'encre de chaque palette s'y pose,
+     à 8:1 au moins. Les anneaux, les points et les contours gardent le laiton de leur palette. */
+  --brass-button: #d9b475;
 
   /* Les statuts en direct du hub. */
   --live-on: #9cc59a;
@@ -64,8 +70,9 @@
 }
 
 /* Le lagon (Ceionia, la mer turquoise de l'île) : un fond moyen, ni clair ni sombre. Le laiton clair de la nuit
-   pour le bouton, qui se détache du turquoise (le laiton du jour y tournait au brun) ; un gris et un laiton
-   des petits textes bien plus sombres, 4,8:1 au moins sur le turquoise (#75b8b1) comme sur les cartes. */
+   pour les anneaux et les points, qui se détachent du turquoise (le laiton du jour y tournait au brun) ; un gris
+   et un laiton des petits textes bien plus sombres, 4,8:1 au moins sur le turquoise (#75b8b1) comme sur les
+   cartes. */
 .pal-lagon {
   --ink: #241e18;
   --muted: #433b33;
