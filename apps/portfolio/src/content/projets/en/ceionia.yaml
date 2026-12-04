@@ -1,0 +1,61 @@
+# Ceionia, la fiche en anglais. Écrite le 4 décembre 2026 d'après le dépôt du jeu (README, docs/, tests/) ; « why » est un brouillon, à relire par Cantin.
+why: "I've always liked games where you build a village and watch it live. I wanted to find out whether I could make one myself, in 3D, playable in the browser with nothing to install."
+features:
+  - title: "Six ages"
+    text: "The village starts as a few huts around a campfire. Once it has enough people and the right buildings, the player decides when to move on to the next age, and the whole village changes before their eyes. The last age ends with a rocket that leaves to settle another planet."
+  - title: "The big choice"
+    text: "At the end of Antiquity, the game asks a question. You can open the gate to the Underworld, set off to explore the nearby islands, or do neither. Each path has its own story, and the one you didn't take is still there later."
+  - title: "A village that lives"
+    text: "Every villager has a name, a job and a home, and says what they're missing. The seasons go by, the weather changes, the wind turns the wind turbines, and teams set off on expeditions far from the village."
+choices:
+  - title: "Almost everything is made by code"
+    text: "The buildings, the terrain, the crops and the sounds are created by code, with three.js, a library that draws 3D in the browser. The trees, rocks and animals are free models, most of them by Quaternius."
+  - title: "Smooth on an ordinary computer"
+    text: "Objects that repeat, like trees, are drawn in one go, and the ones far away are simplified. If the computer struggles, the game lowers the image quality on its own. The loading screen prepares the visual effects before the game starts, so it doesn't stutter at first."
+  - title: "Saves that survive updates"
+    text: "The game is saved in the browser every 15 seconds, and you can export it to a file. An old save still loads after every new version of the game."
+screens:
+  - image: "village"
+    title: "The village"
+    text: "A village in the Middle Ages, with its church, its market and, across the bridge, its castle. At the top, the age, the stocks and the population. At the bottom, the build bar."
+    alt: "A medieval Ceionia village seen from above, with its half-timbered houses, church, market and a castle reached by a bridge, and the game's interface around it."
+  - image: "archipel"
+    title: "The conflict of the two islands"
+    text: "After the big choice, you can take sides between two neighbouring islands, through war or through peace. Each age writes a chapter of it."
+    alt: "The “La voie de la guerre” window, with the Jadéens against the Sablais: the scouts already sent, then the sea-channel battle to prepare."
+  - image: "futur"
+    title: "The futuristic age"
+    text: "Another game, now in the last age. The huts from the start have become towers, and the squares have trees in every colour."
+    alt: "A futuristic-age city in Ceionia, with towers, roads and round squares planted with colourful trees."
+architecture:
+  intro: "There's no game server, everything runs in the player's browser. A Cloudflare Worker serves the game's files and stores an anonymous signal that tells me how many people play, and how far through the ages they get."
+  groups:
+    - { label: "In the browser", from: [1, 2], to: [1, 3] }
+    - { label: "Cloudflare", from: [2, 2], to: [3, 2] }
+  nodes:
+    - { id: "jeu", at: [1, 2], kind: "app", title: "The game", text: "three.js for the 3D, Web Audio for the sounds, built with Vite." }
+    - { id: "local", at: [1, 3], kind: "data", title: "localStorage", text: "The game, saved every 15 seconds." }
+    - { id: "actions", at: [2, 1], kind: "job", title: "GitHub Actions", text: "On every push, the tests, the build, then the release." }
+    - { id: "worker", at: [2, 2], kind: "server", title: "Worker ceionia", text: "Serves the game's files and receives the anonymous signal." }
+    - { id: "d1", at: [3, 2], kind: "data", title: "Cloudflare D1", text: "Playing time and the age reached, with no IP address, kept for 13 months." }
+    - { id: "bo", at: [2, 3], kind: "app", title: "The stats page", text: "The audience figures, for my account only." }
+    - { id: "github", at: [3, 3], kind: "ext", title: "GitHub", text: "The sign-in: it says whether it's really me." }
+  links:
+    - { from: "jeu", to: "local", label: "the game", both: true }
+    - { from: "jeu", to: "worker", label: "the files, the signal", both: true }
+    - { from: "actions", to: "worker", label: "release" }
+    - { from: "worker", to: "d1", label: "the visits", both: true }
+    - { from: "bo", to: "worker", label: "the figures", both: true }
+    - { from: "bo", to: "github", label: "is it me?" }
+crew:
+  title: "Solo on board"
+  text: "A game of my own, built alone in a month with the help of Claude Code. The game's rules, and every decision I made along the way, are written down in internal documentation."
+  log:
+    - title: "Period"
+      text: "From 30 October to 28 November 2026. The 0.0.2 beta is live."
+    - title: "Method"
+      text: "Over 1,300 commits, and 48 documents describing each part of the game and the decisions made."
+    - title: "Quality"
+      text: "About 1,500 Vitest tests, the tool that runs the automated tests, spread across 204 files."
+    - title: "Release"
+      text: "On every push, GitHub Actions runs the tests and the build, then puts the game online on a Cloudflare Worker."

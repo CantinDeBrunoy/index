@@ -16,7 +16,7 @@ choices:
     text: "Supabase puts unused databases to sleep, so a scheduled job at Cloudflare regularly sends it a real request. And if GitHub suspends one of the repository's jobs, an issue tells me so I can restart it."
 video:
   src: "/demos/index.mp4"
-  caption: "The take-off with Adam, the stops one by one, Tonalli's page, the journal and its live apps, then the tenth stop. Turn the sound on, there's music."
+  caption: "The take-off with Adam, the stops one by one, Tonalli's page, the journal and its live apps, then the INDEX stop. Turn the sound on, there's music."
   width: 1920
   height: 1080
   rate: 1
@@ -24,10 +24,10 @@ screens:
   - image: "escale"
     title: "The journey"
     text: "Each project is a stop, with a 3D scene and a short pitch. You then choose to open its page or move on to the next stop. Here, INDEX's own."
-    alt: "The INDEX stop on a computer: a folder open on the contents of the ten projects, and the “Faire connaissance” button."
+    alt: "The INDEX stop on a computer: a folder open on the contents of all the projects, and the “Faire connaissance” button."
   - image: "carnet"
     title: "The logbook"
-    text: "The ten projects in order and, at the top, the apps to open. A green dot marks the ones that answer, based on the site Worker's checks."
+    text: "All the projects in order and, at the top, the apps to open. A green dot marks the ones that answer, based on the site Worker's checks."
     alt: "The travel logbook: shortcuts to the six live apps, “statut vérifié il y a 3 min”, and the list of projects."
   - image: "a-propos"
     title: "About"

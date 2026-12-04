@@ -12,7 +12,7 @@
 import type { Lang } from "../i18n/voyage";
 
 /** Les scènes d'escale (Stop.scene) pour lesquelles il a une tenue : /voyage/copilote/<scène>.webp. */
-export const TENUES = ["espace", "terre", "avion", "paris", "monuments", "route", "maison", "salon", "calendrier", "dossiers"];
+export const TENUES = ["espace", "terre", "avion", "ile", "paris", "monuments", "route", "maison", "salon", "calendrier", "dossiers"];
 
 /**
  * Ce qu'il dit. L'accueil (hello) et le tuto qu'il rouvre en cours de route (again) partagent les deux

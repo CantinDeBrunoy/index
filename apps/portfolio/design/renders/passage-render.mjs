@@ -3,6 +3,8 @@
 //                                           comme la vidéo) et téléphone (780 × 760, cadré comme sa boucle) dans
 //                                           public/voyage/passage/ ; pour tous, src/data/passages.json (planches,
 //                                           départs des clips, point vers lequel plonger)
+//   ONLY=ile node passage-render.mjs      → seulement ces passages (séparés par des virgules) : les autres gardent
+//                                           leur planche et leur entrée de passages.json
 //   MODE=sheet SCENE=route [START=3] OUT=x.png node passage-render.mjs [mobile]
 //                                         → une planche d'images d'un passage, monde compris (pour le régler)
 // Les vidéos des passages « clip » se rendent comme les autres (voyage-render.mjs, scène « <escale>-passage »).
@@ -21,11 +23,12 @@ const sharp = createRequire(pathToFileURL(join(site, "package.json")))("sharp");
 const { chromium } = createRequire(pathToFileURL(join(repo, "package.json")))("playwright-core");
 const MODE = process.env.MODE ?? "data";
 // Les fonds et le cadrage du téléphone : ceux des boucles (BG et BOXES dans voyage-render.mjs).
-const BG = { espace: "#0B0C14", terre: "#10131C", avion: "#DCE9F0", paris: "#DCE3EA", monuments: "#E0E8DA", route: "#F2DFD3", maison: "#F1E7DA", salon: "#F3D5B5", calendrier: "#D8C2C6" };
+const BG = { espace: "#0B0C14", terre: "#10131C", avion: "#DCE9F0", ile: "#9ACEC7", paris: "#DCE3EA", monuments: "#E0E8DA", route: "#F2DFD3", maison: "#F1E7DA", salon: "#F3D5B5", calendrier: "#D8C2C6" };
 const BOXES = {
   espace: [0.06, 0.1, 0.76, 0.66],
   terre: [0.22, 0.06, 0.94, 0.92],
   avion: [0.24, -0.04, 0.8, 1.02],
+  ile: [0.15, 0.14, 0.96, 0.86],
   paris: [0.12, 0.1, 0.96, 0.94],
   monuments: [0.09, -0.04, 0.91, 1.0],
   route: [0.08, 0.12, 0.94, 0.96],
@@ -261,9 +264,10 @@ if (MODE === "sheet") {
 } else {
   const out = join(site, "public/voyage/passage");
   await mkdir(out, { recursive: true });
-  const data = {};
+  const only = process.env.ONLY?.split(",");
+  const data = only ? JSON.parse(readFileSync(join(site, "src/data/passages.json"), "utf8")) : {};
   for (const [name, P] of Object.entries(PASSAGES)) {
-    if (P.off) continue;
+    if (P.off || (only && !only.includes(name))) continue;
     const t0 = Date.now();
     const entry = { kind: P.kind, fps, dive: P.dive };
     if (P.kind === "sprites") {

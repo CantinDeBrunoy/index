@@ -1,5 +1,5 @@
 /**
- * Le voyage : l'accueil du site, dix escales, une par projet, dont chacune mène à la suivante.
+ * Le voyage : l'accueil du site, une escale par projet, dont chacune mène à la suivante.
  * Ici le décor de chaque escale (sa scène, ses couleurs, le point à cliquer) et ses textes en
  * français et en anglais. Les liens (l'app, le code) et le numéro viennent de @index/projects.
  * Textes relus par Cantin le 10 octobre 2026 (accueil, accroches).
@@ -28,6 +28,7 @@ export const STOPS: Stop[] = [
   { slug: "galactic-escape", code: "GLX", scene: "espace", bg: "#0b0c14", palette: "night", spot: [66.2, 21.7], spotMobile: [83.9, 34.6] },
   { slug: "magellan", code: "MGL", scene: "terre", bg: "#10131c", palette: "night", spot: [83, 43.8], spotMobile: [82.1, 46.4] },
   { slug: "hublot", code: "HBL", scene: "avion", bg: "#dce9f0", palette: "day", spot: [52.9, 56], spotMobile: [51, 56.4] },
+  { slug: "ceionia", code: "CEI", scene: "ile", bg: "#9acec7", palette: "day", spot: [85, 32.6], spotMobile: [83.2, 37.1] },
   { slug: "metro-pathfinder", code: "MTR", scene: "paris", bg: "#dce3ea", palette: "day", spot: [79.5, 55.7], spotMobile: [77.9, 52.2] },
   { slug: "visit-match", code: "VSM", scene: "monuments", bg: "#e0e8da", palette: "day", spot: [68.2, 57], spotMobile: [71.7, 56.2] },
   { slug: "gym-picker", code: "GYM", scene: "route", bg: "#f2dfd3", palette: "day", spot: [53.4, 70.3], spotMobile: [52.2, 59.3] },
@@ -86,6 +87,13 @@ export const STOP_TEXTS: Record<Lang, Record<string, StopText>> = {
       pitch: "Une alerte sur le prix des billets d'avion. Dès qu'un vol au départ de Paris passe sous le prix que j'ai fixé, mon téléphone me prévient.",
       cta: "Regarder par le hublot",
     },
+    ceionia: {
+      place: "L'île sous les nuages",
+      alt: "L'île sous les nuages : sur la mer turquoise, les six âges du jeu côte à côte, des huttes autour du feu au pied du volcan jusqu'à la fusée sur son pas de tir, en passant par le temple, le château et son moulin, l'usine et son train, les tours et les éoliennes, la ville sous son dôme ; au-dessus de la mer, un dirigeable de laiton.",
+      kind: "Jeu 3D · 2026 · En ligne",
+      pitch: "Un jeu de gestion dans le navigateur. On fait grandir un village à travers six âges, de la Préhistoire jusqu'à la fusée qui part coloniser une autre planète.",
+      cta: "Suivre le dirigeable",
+    },
     "metro-pathfinder": {
       place: "Paris vu du ciel",
       alt: "Paris vu du ciel : la Seine, la tour Eiffel, les toits de zinc, les lignes de métro, et le plus court chemin en laiton qu'une rame parcourt jusqu'à sa station.",
@@ -130,7 +138,7 @@ export const STOP_TEXTS: Record<Lang, Record<string, StopText>> = {
     },
     index: {
       place: "Les dossiers",
-      alt: "Les dossiers : celui du dessus est ouvert sur sa page de titre et sur le sommaire des dix projets, de 001 à 010 ; un stylo de laiton parcourt la liste ; dessous, les onglets des autres dossiers, aux couleurs des escales.",
+      alt: "Les dossiers : celui du dessus est ouvert sur sa page de titre et sur le sommaire des onze projets, de 001 à 011 ; un stylo de laiton parcourt la liste ; dessous, les onglets des autres dossiers, aux couleurs des escales.",
       kind: "Portfolio et dépôt de code · 2026 · En cours",
       pitch: "Le site que tu visites, et le dépôt de code qui réunit mes projets en cours. Un robot vérifie toutes les heures qu'ils sont toujours en ligne.",
       cta: "Faire connaissance",
@@ -158,6 +166,13 @@ export const STOP_TEXTS: Record<Lang, Record<string, StopText>> = {
       kind: "Bot and web page · 2026 · Live",
       pitch: "A price alert for plane tickets. As soon as a flight from Paris drops below the price I've set, my phone lets me know.",
       cta: "Look out of the window",
+    },
+    ceionia: {
+      place: "The island below the clouds",
+      alt: "The island below the clouds: on the turquoise sea, the game's six ages side by side, from the huts around the fire at the foot of the volcano to the rocket on its launch pad, by way of the temple, the castle and its windmill, the factory and its train, the towers and the wind turbines, the city under its dome; above the sea, a brass airship.",
+      kind: "3D game · 2026 · Live",
+      pitch: "A management game in the browser. You grow a village through six ages, from prehistory to the rocket that leaves to settle another planet.",
+      cta: "Follow the airship",
     },
     "metro-pathfinder": {
       place: "Paris from above",
@@ -203,7 +218,7 @@ export const STOP_TEXTS: Record<Lang, Record<string, StopText>> = {
     },
     index: {
       place: "The folders",
-      alt: "The folders: the top one lies open on its title page and on the contents of all ten projects, from 001 to 010; a brass pen runs down the list; below, the tabs of the other folders, in the colours of the stops.",
+      alt: "The folders: the top one lies open on its title page and on the contents of all eleven projects, from 001 to 011; a brass pen runs down the list; below, the tabs of the other folders, in the colours of the stops.",
       kind: "Portfolio and code repository · 2026 · In progress",
       pitch: "The site you're browsing, and the code repository that brings my current projects together. A bot checks every hour that they're still online.",
       cta: "Get to know me",

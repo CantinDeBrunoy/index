@@ -50,8 +50,9 @@ les textes des escales changent.
 
 Le copilote du voyage (le bonhomme qui accueille à l'escale 1, puis change de tenue à chaque escale) se rend
 à part, sur fond transparent : `MODE=encode SIZE=400x400 SUFFIX=-site FRAMES=72 Q=72 node voyage-render.mjs tenue-espace
-tenue-terre …` pour ses dix tenues, et `SIZE=640x640 SUFFIX=-accueil` pour la tenue de l'espace en grand. Puis
-`node copilote-site.mjs` les copie dans `../public/voyage/copilote/` et en tire une image fixe chacune.
+tenue-terre …` pour chacune de ses tenues, et `SIZE=640x640 SUFFIX=-accueil` pour la tenue de l'espace en grand. Puis
+`node copilote-site.mjs` les copie dans `../public/voyage/copilote/` et en tire une image fixe chacune
+(`node copilote-site.mjs ile` : seulement les tenues nommées).
 
 Le décollage (au premier « Décoller », ou rejoué par le retour de l'escale 1, le copilote au pied de sa fusée
 explique le voyage, y grimpe, et la fusée part, fait le tour de la planète et se range entre elle et la Terre) est
@@ -101,6 +102,7 @@ ou son cadrage téléphone changent :
 ```bash
 cd apps/portfolio/design/renders
 node passage-render.mjs                                    # les planches et passages.json
+ONLY=ile node passage-render.mjs                           # seulement ces passages, fusionnés dans passages.json
 MODE=sheet SCENE=route START=3 OUT=x.png node passage-render.mjs   # pour régler un passage : une planche, monde compris
 node build-voyage.cjs
 MODE=video CODEC=av01.0.12M.08 QP=36 node voyage-render.mjs route-passage

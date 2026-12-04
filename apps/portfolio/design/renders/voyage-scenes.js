@@ -44,6 +44,7 @@ const TINT = {
   espace: 0xb0aec8, // lavande : les bandes de la planète
   terre: 0x8fb1c4, // l'océan
   avion: 0x8fb8d3, // le ciel
+  ile: 0x7ea9a3, // l'eau turquoise de Ceionia
   paris: 0xa9b2ba, // le zinc des toits
   monuments: 0xa9ba9d, // la sauge des arbres
   monument: 0xeab9b2, // le rouge très clair des monuments (tour Eiffel, arc de triomphe), qui les détache du décor
@@ -761,12 +762,13 @@ const PASS = (() => {
     { label: "GALACTIC", year: "2022", ink: "#6F63A6", shape: "round", x: 165, y: 230, rot: -0.2 },
     { label: "MAGELLAN", year: "2026", ink: "#3E7696", shape: "oval", x: 390, y: 215, rot: 0.12 },
     { label: "HUBLOT", year: "2026", ink: "#4B8DB8", shape: "rect", x: 590, y: 250, rot: -0.08 },
-    { label: "MÉTRO", year: "2022", ink: "#5E6C7B", shape: "round", x: 150, y: 470, rot: 0.18 },
-    { label: "VISIT MATCH", year: "2023", ink: "#C25B55", shape: "rect", x: 385, y: 455, rot: -0.14 },
-    { label: "GYM-PICKER", year: "2026", ink: "#A8654A", shape: "oval", x: 590, y: 480, rot: 0.1 },
-    { label: "API .NET", year: "2023", ink: "#5C8453", shape: "round", x: 170, y: 700, rot: -0.1 },
-    { label: "CANCIONERO", year: "2026", ink: "#B8693F", shape: "rect", x: 395, y: 690, rot: 0.16 },
-    { label: "TONALLI", year: "2026", ink: "#A0557C", shape: "oval", x: 585, y: 710, rot: -0.18 },
+    { label: "CEIONIA", year: "2026", ink: "#3E847C", shape: "round", x: 150, y: 470, rot: 0.18 },
+    { label: "MÉTRO", year: "2022", ink: "#5E6C7B", shape: "rect", x: 385, y: 455, rot: -0.14 },
+    { label: "VISIT MATCH", year: "2023", ink: "#C25B55", shape: "oval", x: 590, y: 480, rot: 0.1 },
+    { label: "GYM-PICKER", year: "2026", ink: "#A8654A", shape: "round", x: 170, y: 700, rot: -0.1 },
+    { label: "API .NET", year: "2023", ink: "#5C8453", shape: "rect", x: 395, y: 690, rot: 0.16 },
+    { label: "CANCIONERO", year: "2026", ink: "#B8693F", shape: "oval", x: 585, y: 710, rot: -0.18 },
+    { label: "TONALLI", year: "2026", ink: "#A0557C", shape: "rect", x: 170, y: 905, rot: 0.12 },
   ];
   const right = canvasTex(W, H, (c) => {
     paper(c);
@@ -778,21 +780,23 @@ const PASS = (() => {
     STAMPS.forEach((s, i) => drawStamp(c, { ...s, size: 80, color: s.ink, seed: 11 + i * 7 }));
   });
   // Le nouveau tampon, sur fond transparent : il apparaît quand le tampon de laiton touche la page.
-  const FRESH = { x: 380, y: 880, size: 96 };
+  const FRESH = { x: 445, y: 885, size: 96 };
   const fresh = canvasTex(256, 256, (c) => drawStamp(c, { x: 128, y: 128, size: 100, rot: -0.12, color: "#A57F45", shape: "round", label: "INDEX", year: "2026", seed: 5 }));
   return { left, right, fresh, W, H, FRESH };
 })();
 
 // ——— 010 INDEX : la pile de dossiers ———
 // Des dossiers cartonnés, chacun avec l'onglet de la couleur d'une escale ; celui du dessus est ouvert.
-// Ouvert, il montre la page de titre et le sommaire des dix projets : les noms se lisent dans les deux langues.
+// Ouvert, il montre la page de titre et le sommaire des projets : les noms se lisent dans les deux langues.
 const KRAFT = 0xd8bf95;
 const INDEX_LIST = [
   ["001", "Galactic Escape", "2022"], ["002", "Métro Pathfinder", "2022"], ["003", "API REST .NET", "2023"],
   ["004", "Visit Match", "2023"], ["005", "Magellan", "2026"], ["006", "Cancionero", "2026"],
   ["007", "Tonalli", "2026"], ["008", "gym-picker", "2026"], ["009", "Hublot", "2026"],
-  ["010", "INDEX", "2026"],
+  ["010", "INDEX", "2026"], ["011", "Ceionia", "2026"],
 ];
+// La ligne d'INDEX, en laiton : c'est son escale.
+const INDEX_SELF = "010";
 const DOSSIER = (() => {
   const W = 800, H = 1100;
   const paper = (c) => {
@@ -842,7 +846,7 @@ const DOSSIER = (() => {
     c.fillText(`001 → ${INDEX_LIST.at(-1)[0]}`, 70, 160);
     INDEX_LIST.forEach(([num, name, year], i) => {
       const y = TOP + i * ROW;
-      const last = i === INDEX_LIST.length - 1;
+      const last = num === INDEX_SELF;
       c.fillStyle = last ? "#8A6A35" : "#9A8F84";
       c.font = "bold 26px 'Courier New', monospace";
       c.fillText(num, 70, y);
@@ -932,12 +936,551 @@ function folderPile(M, { n = 5, w = 0.9, d = 0.66, pages = false } = {}) {
   return g;
 }
 
+// ——— 011 Ceionia : l'île vue du ciel ———
+// Sous les nuages du Hublot, l'île du jeu, vue d'en haut comme dans le jeu : ses six âges côte à côte, de gauche à
+// droite (les huttes et le feu, le temple, le château et le moulin, l'usine et son train, les tours et les éoliennes,
+// le dôme et la fusée). La mer a la couleur de l'escale, l'eau turquoise du jeu ; les arbres, la même, plus sombre.
+// Le point à cliquer : le dirigeable de laiton, au-dessus de la mer, qui part ensuite vers Paris (passage-scenes.js).
+const ILE = (() => {
+  // Le contour : une ellipse bosselée. Dans le plan du sol, x vers la droite, z vers la caméra.
+  const A = 2.75, B = 1.6;
+  const bump = (t) => 1 + 0.07 * Math.sin(3 * t + 0.8) + 0.05 * Math.sin(5 * t + 2.1) + 0.03 * Math.sin(8 * t + 0.3);
+  const at = (t, k = 1) => [A * k * bump(t) * Math.cos(t), B * k * bump(t) * Math.sin(t)];
+  // (x, z) est dans le contour réduit de k.
+  const inside = (x, z, k = 1) => {
+    const [ex, ez] = at(Math.atan2(z / B, x / A), k);
+    return x * x + z * z < ex * ex + ez * ez;
+  };
+  // Le contour en forme plate (x, -z) : tournée de -π/2 autour de x, elle se couche sur le sol.
+  const shape = (k) => {
+    const s = new THREE.Shape();
+    for (let i = 0; i <= 160; i++) {
+      const [x, z] = at((i / 160) * Math.PI * 2, k);
+      if (i) s.lineTo(x, -z);
+      else s.moveTo(x, -z);
+    }
+    return s;
+  };
+  return { at, inside, shape, TOP: 0.16 };
+})();
+
+// Le dirigeable de Ceionia : l'enveloppe de laiton, ses gouvernes, la nacelle d'argile pendue à ses câbles, l'hélice
+// à l'arrière. Le nez vers +x. userData.prop : l'hélice (elle tourne autour de x) ; userData.spot : le centre.
+function airship(M) {
+  const g = new THREE.Group();
+  const env = mesh(new THREE.SphereGeometry(1, 48, 24), M.accent);
+  env.scale.set(0.5, 0.17, 0.17);
+  g.add(env);
+  // Deux cerclages, plus clairs.
+  for (const x of [-0.2, 0.18]) {
+    const k = Math.sqrt(1 - (x / 0.5) ** 2);
+    const ring = mesh(new THREE.TorusGeometry(0.17 * k, 0.008, 8, 48), M.clay2, x, 0, 0);
+    ring.rotation.y = Math.PI / 2;
+    g.add(ring);
+  }
+  // Les gouvernes : quatre ailerons en croix, à l'arrière.
+  for (let i = 0; i < 4; i++) {
+    const fin = new THREE.Group();
+    fin.rotation.x = (i * Math.PI) / 2 + Math.PI / 4;
+    const s = new THREE.Shape();
+    s.moveTo(0, 0);
+    s.lineTo(-0.16, 0);
+    s.lineTo(-0.2, 0.13);
+    s.lineTo(-0.1, 0.13);
+    s.lineTo(0, 0);
+    const geo = new THREE.ExtrudeGeometry(s, { depth: 0.012, bevelEnabled: false });
+    geo.translate(0, 0.06, -0.006);
+    fin.add(mesh(geo, M.clay, -0.3, 0, 0));
+    g.add(fin);
+  }
+  // La nacelle, ses hublots, ses câbles.
+  const gondola = new THREE.Group();
+  gondola.position.set(0.02, -0.25, 0);
+  gondola.add(mesh(new RoundedBoxGeometry(0.28, 0.07, 0.085, 2, 0.025), M.clay));
+  for (let k = 0; k < 4; k++) for (const z of [-0.044, 0.044]) gondola.add(mesh(new THREE.SphereGeometry(0.011, 10, 8), M.ink, -0.09 + k * 0.06, 0.008, z));
+  g.add(gondola);
+  for (const x of [-0.1, 0.12]) for (const z of [-0.035, 0.035]) g.add(tube(curve([[x, -0.15, z * 1.6], [x, -0.22, z]]), 0.004, M.ink, 4));
+  // L'hélice, derrière la nacelle.
+  const prop = new THREE.Group();
+  prop.position.set(-0.15, -0.25, 0);
+  prop.add(mesh(new THREE.SphereGeometry(0.018, 12, 10), M.ink));
+  for (let k = 0; k < 2; k++) {
+    const blade = mesh(new RoundedBoxGeometry(0.008, 0.13, 0.022, 1, 0.004), M.clay2);
+    blade.rotation.x = k * Math.PI;
+    blade.position.y = 0;
+    prop.add(blade);
+  }
+  g.add(prop);
+  const spot = new THREE.Object3D();
+  g.add(spot);
+  g.userData.prop = prop;
+  g.userData.spot = spot;
+  return g;
+}
+
+// La fusée de la fin du jeu, celle qui emmène les colons : argile crème, trois ailerons, une bande de la teinte.
+// Haute de h, posée à y = 0.
+function colonyRocket(M, band, h = 0.5) {
+  const g = new THREE.Group();
+  const R = 0.05 * (h / 0.5);
+  const pts = [];
+  for (let i = 0; i <= 24; i++) {
+    const y = (i / 24) * h;
+    const u = y / h;
+    pts.push(new THREE.Vector2(Math.max(0.0005, u < 0.62 ? R : R * Math.sqrt(Math.max(0, 1 - ((u - 0.62) / 0.38) ** 2))), y));
+  }
+  g.add(mesh(new THREE.LatheGeometry(pts, 32), M.clay));
+  g.add(mesh(new THREE.CylinderGeometry(R * 1.02, R * 1.02, h * 0.07, 32), band, 0, h * 0.46, 0));
+  for (let i = 0; i < 3; i++) {
+    const fin = new THREE.Group();
+    fin.rotation.y = (i * Math.PI * 2) / 3;
+    const s = new THREE.Shape();
+    s.moveTo(0, 0);
+    s.lineTo(R * 1.4, -h * 0.04);
+    s.lineTo(R * 1.2, h * 0.16);
+    s.lineTo(0, h * 0.28);
+    s.lineTo(0, 0);
+    const geo = new THREE.ExtrudeGeometry(s, { depth: R * 0.3, bevelEnabled: false });
+    geo.translate(R * 0.8, h * 0.04, -R * 0.15);
+    fin.add(mesh(geo, M.clay2));
+    g.add(fin);
+  }
+  return g;
+}
+
+function ileScene(M) {
+  const g = new THREE.Group();
+  const { TOP } = ILE;
+  // S : la taille des bâtiments, des arbres et des bateaux, plus grande que l'échelle de l'île pour qu'on les lise.
+  const S = 1.35;
+  let seed = 29;
+  const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+  const tint = new THREE.Color(TINT.ile);
+  const cream = new THREE.Color(0xf1ece4);
+  const sea = tinted(TINT.ile, 0.34);
+  const shallow = tinted(tint.clone().lerp(cream, 0.38).getHex(), 0.5);
+  const grass = tinted(tint.clone().lerp(cream, 0.5).getHex(), 0.85);
+  const lawn = tinted(tint.clone().lerp(cream, 0.4).getHex(), 0.85);
+  const leaf = tinted(tint.clone().multiplyScalar(0.78).getHex(), 0.78);
+  const sand = tinted(0xeadfc6, 0.85);
+  const road = tinted(0xd9cdb6, 0.85);
+  const crater = tinted(0xa89a88, 0.9);
+  const glass = new THREE.MeshStandardMaterial({ color: 0xcfe0e8, roughness: 0.15, transparent: true, opacity: 0.55 });
+  const puffMat = new THREE.MeshStandardMaterial({ color: 0xf8f6f2, roughness: 0.95, emissive: 0xf8f6f2, emissiveIntensity: 0.18 });
+  const cloudMat = new THREE.MeshStandardMaterial({ color: 0xfbfaf7, roughness: 0.95, emissive: 0xfbfaf7, emissiveIntensity: 0.3 });
+  // Pose un objet sur l'île, à la taille S (sauf `size`).
+  const at = (o, x, z, y = TOP, size = S) => {
+    o.position.set(x, y, z);
+    o.scale.multiplyScalar(size);
+    g.add(o);
+    return o;
+  };
+  // Une forme plate du contour (réduit de k), de l'épaisseur `depth`, posée sur y0.
+  const slab = (k, depth, bevel, mat, y0) => {
+    const geo = new THREE.ExtrudeGeometry(ILE.shape(k), { depth, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel * 1.6, bevelSegments: 3, curveSegments: 12 });
+    geo.rotateX(-Math.PI / 2);
+    return mesh(geo, mat, 0, y0 + bevel, 0);
+  };
+  // Un toit à deux pans (un prisme), large de w, profond de d, haut de h ; le faîtage suit x.
+  const gable = (w, d, h, mat) => {
+    const s = new THREE.Shape();
+    s.moveTo(-d / 2, 0);
+    s.lineTo(d / 2, 0);
+    s.lineTo(0, h);
+    s.lineTo(-d / 2, 0);
+    const geo = new THREE.ExtrudeGeometry(s, { depth: w, bevelEnabled: false });
+    geo.translate(0, 0, -w / 2);
+    geo.rotateY(Math.PI / 2);
+    return mesh(geo, mat);
+  };
+  const box = (w, h, d, mat, r = 0.008) => mesh(new RoundedBoxGeometry(w, h, d, 2, Math.min(r, w / 3, h / 3, d / 3)), mat);
+  const put = (parent, o, x, y, z) => {
+    o.position.set(x, y, z);
+    parent.add(o);
+    return o;
+  };
+  // Une maison : les murs, le toit à deux pans.
+  const home = (x, z, w, d, h, rot = 0) => {
+    const o = new THREE.Group();
+    put(o, box(w, h, d, M.clay), 0, h / 2, 0);
+    put(o, gable(w * 1.08, d * 1.15, d * 0.55, M.clay2), 0, h, 0);
+    o.rotation.y = rot;
+    return at(o, x, z);
+  };
+  // Un point d'un objet posé, dans le repère de l'île.
+  const worldOf = (obj, x, y, z) => {
+    obj.updateMatrixWorld(true);
+    return obj.localToWorld(new THREE.Vector3(x, y, z));
+  };
+
+  // — La mer, les hauts-fonds, la plage, l'herbe —
+  const water = mesh(new THREE.PlaneGeometry(80, 80).rotateX(-Math.PI / 2), sea);
+  water.castShadow = false;
+  g.add(water);
+  const shoal = mesh(new THREE.ShapeGeometry(ILE.shape(1.14), 160).rotateX(-Math.PI / 2), shallow, 0, 0.004, 0);
+  shoal.castShadow = false;
+  g.add(shoal);
+  g.add(slab(1.0, 0.04, 0.02, sand, 0));
+  g.add(slab(0.955, 0.1, 0.03, grass, 0));
+
+  // Ce qui est déjà pris : les âges, les champs, la rivière, la route. Les arbres se mettent ailleurs.
+  const zones = [];
+  const reserve = (x, z, r) => zones.push([x, z, r]);
+  const free = (x, z, pad = 0) => ILE.inside(x, z, 0.9) && zones.every(([zx, zz, r]) => (x - zx) ** 2 + (z - zz) ** 2 > (r + pad) ** 2);
+
+  // — La rivière, du pied du château jusqu'à la mer ; la route qui relie les âges —
+  const river = curve([[-0.3, 0, -0.62], [-0.52, 0, -0.15], [-0.66, 0, 0.32], [-0.46, 0, 0.82], [-0.62, 0, 1.25], [-0.72, 0, 1.75]]);
+  g.add(flatTube(river, 0.06, sea, TOP + 0.004));
+  for (const p of river.getSpacedPoints(30)) reserve(p.x, p.z, 0.12);
+  const way = curve([[-2.2, 0, 0.12], [-1.7, 0, 0.16], [-1.3, 0, -0.08], [-0.85, 0, -0.14], [-0.45, 0, -0.36], [-0.05, 0, -0.46], [0.45, 0, -0.44], [0.95, 0, -0.3], [1.3, 0, -0.12], [1.55, 0, 0.08], [1.82, 0, 0.18]]);
+  g.add(flatTube(way, 0.034, road, TOP + 0.008));
+  for (const p of way.getSpacedPoints(40)) reserve(p.x, p.z, 0.07);
+
+  // — 1. Préhistoire : les huttes de peaux autour du feu, les pierres levées ; le volcan derrière —
+  const camp = [-2.0, -0.3];
+  reserve(...camp, 0.42);
+  for (let i = 0; i < 4; i++) {
+    const a = 0.6 + (i * Math.PI * 2) / 4;
+    const hut = new THREE.Group();
+    put(hut, mesh(new THREE.ConeGeometry(0.075, 0.15, 9), M.clay2), 0, 0.075, 0);
+    // Les perches qui dépassent du sommet, et l'entrée, tournée vers le feu.
+    for (let k = 0; k < 3; k++) {
+      const stick = put(hut, mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.05, 5), crater), 0, 0.155, 0);
+      stick.rotation.set(0.45 * Math.cos((k * 2 * Math.PI) / 3), 0, 0.45 * Math.sin((k * 2 * Math.PI) / 3));
+    }
+    const door = put(hut, mesh(new THREE.CircleGeometry(0.022, 12, 0, Math.PI), M.ink), 0, 0.004, 0.056);
+    door.rotation.x = -0.45;
+    hut.rotation.y = Math.PI / 2 - a + Math.PI;
+    at(hut, camp[0] + 0.28 * Math.cos(a), camp[1] + 0.22 * Math.sin(a));
+  }
+  for (let k = 0; k < 7; k++) {
+    const a = (k / 7) * Math.PI * 2;
+    at(mesh(new THREE.DodecahedronGeometry(0.014, 0), M.clay2), camp[0] + 0.055 * Math.cos(a), camp[1] + 0.055 * Math.sin(a), TOP + 0.01);
+  }
+  const flame = at(mesh(new THREE.ConeGeometry(0.026, 0.08, 8), M.accent), ...camp, TOP + 0.05);
+  const stones = [-1.55, 0.36];
+  reserve(...stones, 0.22);
+  for (let k = 0; k < 8; k++) {
+    const a = (k / 8) * Math.PI * 2;
+    const st = at(box(0.03, 0.085, 0.024, M.clay2, 0.006), stones[0] + 0.15 * Math.cos(a), stones[1] + 0.11 * Math.sin(a), TOP + 0.055);
+    st.rotation.set(0.08 * Math.sin(3 * a), -a, 0.06 * Math.cos(2 * a));
+  }
+  const volcano = [-1.3, -1.0];
+  reserve(...volcano, 0.55);
+  const cone = new THREE.Group();
+  put(cone, mesh(new THREE.CylinderGeometry(0.11, 0.42, 0.34, 11), M.clay2), 0, 0.17, 0);
+  put(cone, mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.012, 11), crater), 0, 0.341, 0);
+  at(cone, ...volcano, TOP, 1.15);
+  const ventTop = worldOf(cone, 0, 0.35, 0);
+
+  // — 2. Antiquité : le temple, deux maisons —
+  const temple = new THREE.Group();
+  put(temple, box(0.36, 0.025, 0.24, M.clay, 0.005), 0, 0.0125, 0);
+  put(temple, box(0.32, 0.02, 0.2, M.clay, 0.004), 0, 0.035, 0);
+  for (let i = 0; i < 6; i++) for (const z of [-0.08, 0.08]) put(temple, mesh(new THREE.CylinderGeometry(0.011, 0.012, 0.11, 10), M.clay), -0.135 + i * 0.054, 0.1, z);
+  put(temple, box(0.32, 0.025, 0.2, M.clay, 0.004), 0, 0.167, 0);
+  put(temple, gable(0.33, 0.21, 0.06, M.clay2), 0, 0.18, 0);
+  temple.rotation.y = 0.15;
+  at(temple, -0.92, -0.5);
+  reserve(-0.92, -0.5, 0.3);
+  home(-1.3, -0.46, 0.12, 0.09, 0.07, 0.3);
+  home(-0.64, -0.82, 0.11, 0.09, 0.07, -0.2);
+  reserve(-1.3, -0.46, 0.12);
+  reserve(-0.64, -0.82, 0.12);
+
+  // — 3. Médiéval : le château sur sa butte, le moulin, l'église, des maisons à colombages —
+  const mound = [0.12, -1.02];
+  reserve(...mound, 0.55);
+  at(mesh(new THREE.CylinderGeometry(0.3, 0.42, 0.11, 12), M.clay2), mound[0], mound[1], TOP + 0.055 * S);
+  const castle = new THREE.Group();
+  castle.position.y = 0.11;
+  for (const [x, z] of [[-0.15, -0.13], [0.15, -0.13], [-0.15, 0.13], [0.15, 0.13]]) {
+    put(castle, mesh(new THREE.CylinderGeometry(0.042, 0.048, 0.2, 12), M.clay), x, 0.1, z);
+    put(castle, mesh(new THREE.ConeGeometry(0.058, 0.1, 12), M.clay2), x, 0.25, z);
+  }
+  for (const [x, z, w, d] of [[0, -0.13, 0.3, 0.025], [0, 0.13, 0.3, 0.025], [-0.15, 0, 0.025, 0.26], [0.15, 0, 0.025, 0.26]]) put(castle, box(w, 0.11, d, M.clay, 0.004), x, 0.055, z);
+  put(castle, box(0.12, 0.25, 0.12, M.clay, 0.006), 0, 0.125, 0);
+  for (const [x, z] of [[-0.045, -0.045], [0.045, -0.045], [-0.045, 0.045], [0.045, 0.045]]) put(castle, mesh(new THREE.BoxGeometry(0.03, 0.03, 0.03), M.clay), x, 0.265, z);
+  put(castle, mesh(new THREE.CylinderGeometry(0.003, 0.003, 0.14, 6), M.ink), 0, 0.32, 0);
+  const flag = put(castle, new THREE.Group(), 0, 0.37, 0);
+  put(flag, mesh(new RoundedBoxGeometry(0.07, 0.04, 0.004, 1, 0.002), leaf), 0.036, 0, 0);
+  castle.rotation.y = 0.2;
+  const keepHolder = at(new THREE.Group(), mound[0], mound[1], TOP);
+  keepHolder.add(castle);
+  const mill = new THREE.Group();
+  put(mill, mesh(new THREE.CylinderGeometry(0.045, 0.07, 0.2, 12), M.clay), 0, 0.1, 0);
+  put(mill, mesh(new THREE.ConeGeometry(0.062, 0.075, 12), M.clay2), 0, 0.237, 0);
+  const sails = put(mill, new THREE.Group(), 0, 0.19, 0.07);
+  for (let k = 0; k < 4; k++) {
+    const arm = put(sails, new THREE.Group(), 0, 0, 0);
+    arm.rotation.z = (k * Math.PI) / 2;
+    put(arm, mesh(new THREE.BoxGeometry(0.009, 0.15, 0.006), M.clay2), 0, 0.075, 0);
+    put(arm, box(0.04, 0.1, 0.005, M.label, 0.002), 0.022, 0.09, 0.004);
+  }
+  put(sails, mesh(new THREE.SphereGeometry(0.013, 10, 8), M.clay2), 0, 0, 0);
+  mill.rotation.y = 0.25;
+  at(mill, -0.3, -0.06);
+  reserve(-0.3, -0.06, 0.16);
+  const church = new THREE.Group();
+  put(church, box(0.2, 0.09, 0.1, M.clay), 0, 0.045, 0);
+  put(church, gable(0.21, 0.115, 0.06, M.clay2), 0, 0.09, 0);
+  put(church, box(0.06, 0.17, 0.06, M.clay), -0.12, 0.085, 0);
+  put(church, mesh(new THREE.ConeGeometry(0.045, 0.1, 4), M.clay2), -0.12, 0.22, 0).rotation.y = Math.PI / 4;
+  church.rotation.y = -0.25;
+  at(church, 0.66, -0.74);
+  reserve(0.66, -0.74, 0.2);
+  // Les colombages : des maisons claires aux poutres d'encre.
+  const timber = (x, z, rot) => {
+    const o = home(x, z, 0.1, 0.08, 0.075, rot);
+    for (const dx of [-0.035, 0, 0.035]) put(o, box(0.006, 0.07, 0.004, crater, 0.001), dx, 0.037, 0.041);
+    put(o, box(0.1, 0.006, 0.004, crater, 0.001), 0, 0.045, 0.041);
+    return o;
+  };
+  timber(0.36, -0.62, 0.4);
+  timber(-0.16, -0.66, -0.3);
+  reserve(0.36, -0.62, 0.1);
+  reserve(-0.16, -0.66, 0.1);
+
+  // — 4. Industriel : l'usine de briques et sa cheminée, la gare, le train qui fait le tour —
+  const works = [0.42, 0.14];
+  const RX = 0.62, RZ = 0.36;
+  reserve(works[0], works[1], 0.72);
+  const factory = new THREE.Group();
+  put(factory, box(0.3, 0.1, 0.18, M.clay2), 0, 0.05, 0);
+  for (let k = 0; k < 3; k++) {
+    const s = new THREE.Shape();
+    s.moveTo(-0.05, 0);
+    s.lineTo(0.05, 0);
+    s.lineTo(0.05, 0.05);
+    s.lineTo(-0.05, 0);
+    const geo = new THREE.ExtrudeGeometry(s, { depth: 0.18, bevelEnabled: false });
+    geo.translate(-0.1 + k * 0.1, 0.1, -0.09);
+    factory.add(mesh(geo, M.clay));
+  }
+  put(factory, mesh(new THREE.CylinderGeometry(0.022, 0.03, 0.36, 12), M.clay), 0.13, 0.18, -0.06);
+  factory.rotation.y = -0.1;
+  at(factory, works[0] + 0.02, works[1] - 0.04);
+  const chimneyTop = worldOf(factory, 0.13, 0.37, -0.06);
+  // La fumée : des bouffées qui montent, grossissent et s'effacent, deux par boucle et par bouffée.
+  const smoke = [];
+  const puffs = (from, n, size, rise, drift) => {
+    for (let k = 0; k < n; k++) {
+      const p = mesh(new THREE.SphereGeometry(size, 14, 10), puffMat);
+      p.castShadow = false;
+      g.add(p);
+      smoke.push({ p, k, n, from, rise, drift });
+    }
+  };
+  puffs(chimneyTop, 6, 0.036, 0.5, [0.16, -0.05]);
+  puffs(ventTop, 6, 0.05, 0.45, [0.2, 0.02]);
+  // La voie : deux rails en ellipse autour de l'usine ; le train la parcourt une fois par boucle.
+  const loopAt = (u, d = 0) => {
+    const a = u * Math.PI * 2;
+    return new THREE.Vector3(works[0] + (RX + d) * Math.cos(a), TOP + 0.012, works[1] + (RZ + d) * Math.sin(a));
+  };
+  for (const d of [-0.018, 0.018]) {
+    const pts = Array.from({ length: 120 }, (_, i) => loopAt(i / 120, d));
+    g.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 240, 0.0055, 6, true), M.ink));
+  }
+  const station = new THREE.Group();
+  put(station, box(0.26, 0.02, 0.06, M.clay2, 0.004), 0, 0.01, 0);
+  put(station, box(0.13, 0.06, 0.05, M.clay), 0, 0.05, -0.005);
+  put(station, gable(0.15, 0.07, 0.035, M.clay2), 0, 0.08, -0.005);
+  at(station, works[0] - 0.05, works[1] + RZ + 0.08);
+  const train = [];
+  for (let k = 0; k < 3; k++) {
+    const car = new THREE.Group();
+    if (k === 0) {
+      put(car, mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.06, 12).rotateZ(Math.PI / 2), M.ink), 0.01, 0.03, 0);
+      put(car, box(0.03, 0.045, 0.038, M.ink, 0.006), -0.03, 0.035, 0);
+      put(car, mesh(new THREE.CylinderGeometry(0.007, 0.009, 0.03, 8), M.ink), 0.03, 0.06, 0);
+    } else {
+      put(car, box(0.07, 0.04, 0.038, M.clay, 0.008), 0, 0.03, 0);
+    }
+    at(car, 0, 0);
+    train.push(car);
+  }
+
+  // — 5. Moderne : les tours et leurs vitres, le parc, les éoliennes —
+  for (const [x, z, w, h, d] of [[1.16, -0.8, 0.12, 0.42, 0.11], [1.34, -0.62, 0.1, 0.56, 0.1], [1.04, -0.58, 0.13, 0.3, 0.1], [1.48, -0.88, 0.11, 0.36, 0.1]]) {
+    const t = new THREE.Group();
+    put(t, box(w, h, d, M.clay, 0.01), 0, h / 2, 0);
+    for (let k = 0; k < 3; k++) put(t, box(w * 0.2, h * 0.84, 0.006, glass, 0.002), -w * 0.3 + k * w * 0.3, h * 0.5, d / 2 + 0.002);
+    at(t, x, z);
+    reserve(x, z, 0.15);
+  }
+  const park = at(mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.008, 28), lawn), 1.24, -0.3, TOP + 0.004);
+  park.castShadow = false;
+  reserve(1.24, -0.3, 0.2);
+  const turbines = [];
+  for (const [x, z, s] of [[1.95, -0.98, 1], [2.26, -0.62, 0.92], [1.68, -1.18, 0.86]]) {
+    const t = new THREE.Group();
+    put(t, mesh(new THREE.CylinderGeometry(0.006, 0.011, 0.34, 8), M.clay), 0, 0.17, 0);
+    put(t, mesh(new RoundedBoxGeometry(0.04, 0.02, 0.022, 1, 0.006), M.clay), -0.008, 0.345, 0);
+    const rotor = put(t, new THREE.Group(), 0, 0.345, 0.016);
+    put(rotor, mesh(new THREE.SphereGeometry(0.011, 10, 8), M.clay), 0, 0, 0);
+    for (let k = 0; k < 3; k++) {
+      const arm = put(rotor, new THREE.Group(), 0, 0, 0);
+      arm.rotation.z = (k * Math.PI * 2) / 3;
+      put(arm, mesh(new RoundedBoxGeometry(0.012, 0.15, 0.004, 1, 0.002), M.clay), 0, 0.075, 0);
+    }
+    t.rotation.y = 0.35;
+    t.scale.setScalar(s);
+    at(t, x, z);
+    reserve(x, z, 0.12);
+    turbines.push(rotor);
+  }
+
+  // — 6. Futuriste : le dôme et sa ville, le maglev, la fusée sur son pas de tir —
+  const dome = [1.3, 0.46];
+  reserve(...dome, 0.38);
+  const arco = new THREE.Group();
+  for (const [w, h] of [[0.26, 0.05], [0.18, 0.11], [0.1, 0.18]]) put(arco, box(w, h, w, M.clay, 0.008), 0, h / 2, 0);
+  const shell = put(arco, mesh(new THREE.SphereGeometry(0.24, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), glass), 0, 0, 0);
+  shell.castShadow = false;
+  put(arco, mesh(new THREE.TorusGeometry(0.24, 0.008, 8, 48).rotateX(Math.PI / 2), M.clay2), 0, 0, 0);
+  at(arco, ...dome);
+  const pad = [2.06, 0.3];
+  reserve(...pad, 0.36);
+  const launch = new THREE.Group();
+  put(launch, mesh(new THREE.CylinderGeometry(0.17, 0.19, 0.03, 24), M.clay2), 0, 0.015, 0);
+  put(launch, colonyRocket(M, leaf, 0.52), 0, 0.03, 0);
+  put(launch, box(0.035, 0.5, 0.035, M.clay2, 0.004), 0.11, 0.25, -0.03);
+  put(launch, box(0.07, 0.012, 0.012, M.clay2, 0.003), 0.075, 0.38, -0.02);
+  at(launch, ...pad);
+  const R0 = 0.24 * S, PR = 0.17 * S;
+  const rail = curve([[dome[0] + R0 * 0.96, TOP + 0.1, dome[1] - R0 * 0.25], [(dome[0] + pad[0]) / 2 + 0.02, TOP + 0.1, (dome[1] + pad[1]) / 2 + 0.1], [pad[0] - PR * 0.95, TOP + 0.1, pad[1] + PR * 0.3]]);
+  g.add(tube(rail, 0.009, M.clay2, 24));
+  for (const u of [0.3, 0.68]) {
+    const p = rail.getPointAt(u);
+    at(mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.1, 6), M.clay2), p.x, p.z, TOP + 0.05, 1);
+  }
+  const maglev = at(mesh(new THREE.CapsuleGeometry(0.014, 0.06, 6, 12).rotateZ(Math.PI / 2), M.clay), 0, 0);
+
+  // — Les champs, la ferme ; les bois —
+  const fields = [-1.02, 0.78];
+  reserve(fields[0] + 0.08, fields[1] + 0.05, 0.5);
+  const fieldMats = [sand, lawn, M.clay2, lawn, sand, M.clay2];
+  for (let i = 0; i < 6; i++) {
+    const f = box(0.2, 0.012, 0.15, fieldMats[i], 0.003);
+    f.rotation.y = 0.12;
+    at(f, fields[0] - 0.29 + (i % 3) * 0.29, fields[1] - 0.11 + Math.floor(i / 3) * 0.22, TOP + 0.006);
+  }
+  home(fields[0] + 0.5, fields[1] - 0.36, 0.1, 0.08, 0.06, 0.1);
+  const pine = (x, z, s) => {
+    const t = new THREE.Group();
+    put(t, mesh(new THREE.CylinderGeometry(0.009, 0.012, 0.04, 6), M.clay2), 0, 0.02, 0);
+    put(t, mesh(new THREE.ConeGeometry(0.05, 0.12, 7), leaf), 0, 0.09, 0);
+    put(t, mesh(new THREE.ConeGeometry(0.037, 0.09, 7), leaf), 0, 0.15, 0);
+    t.scale.setScalar(s);
+    return at(t, x, z);
+  };
+  const leafy = (x, z, s) => {
+    const t = new THREE.Group();
+    put(t, mesh(new THREE.CylinderGeometry(0.008, 0.011, 0.05, 6), M.clay2), 0, 0.025, 0);
+    put(t, mesh(new THREE.IcosahedronGeometry(0.055, 0), leaf), 0, 0.085, 0);
+    t.scale.setScalar(s);
+    return at(t, x, z);
+  };
+  for (let i = 0; i < 520; i++) {
+    const x = (rnd() - 0.5) * 5.6, z = (rnd() - 0.5) * 3.4;
+    const s = 0.8 + rnd() * 0.45;
+    const kind = rnd();
+    const keep = rnd();
+    if (!free(x, z, 0.04)) continue;
+    // Les bois : serrés à gauche devant, sur la côte de droite et au pied du volcan ; quelques arbres ailleurs.
+    const dense = (x < -1.25 && z > 0.02) || (x > 1.6 && z > 0.62) || (x < -1.75 && z < -0.6) || (x > -0.3 && z > 0.72 && x < 1.25);
+    if (!dense && keep > 0.1) continue;
+    (kind > 0.45 ? pine : leafy)(x, z, s);
+    reserve(x, z, 0.065);
+  }
+
+  // — En mer : un voilier qui longe la côte, devant —
+  const boat = new THREE.Group();
+  put(boat, box(0.16, 0.035, 0.055, M.clay, 0.015), 0, 0.018, 0);
+  put(boat, mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.16, 6), M.ink), 0.01, 0.11, 0);
+  const sailShape = new THREE.Shape();
+  sailShape.moveTo(0, 0);
+  sailShape.lineTo(0.07, 0);
+  sailShape.lineTo(0, 0.13);
+  sailShape.lineTo(0, 0);
+  put(boat, mesh(new THREE.ShapeGeometry(sailShape), new THREE.MeshStandardMaterial({ color: 0xf6f0e6, roughness: 0.8, side: THREE.DoubleSide })), 0.016, 0.045, 0);
+  at(boat, 0, 0, 0);
+  const sea1 = curve([[0.2, 0, 1.92], [0.9, 0, 1.9], [1.6, 0, 1.78]]);
+
+  // — Le dirigeable, au-dessus de la mer, à droite —
+  const ship = airship(M);
+  const AIR_AT = new THREE.Vector3(2.78, 1.12, -0.12);
+  const AIR_YAW = 0.25;
+  ship.position.copy(AIR_AT);
+  ship.rotation.y = AIR_YAW;
+  ship.scale.setScalar(0.92);
+  g.add(ship);
+  g.userData.hotspot = ship.userData.spot;
+
+  // — Des nuages au-dessus de l'île, qui naissent et s'effacent en dérivant —
+  const clouds = [];
+  for (const [x, y, z, s, o] of [[-2.3, 1.1, -1.9, 0.95, 0.1], [0.9, 1.3, -2.9, 0.8, 0.45], [2.95, 0.9, 1.65, 0.9, 0.75]]) {
+    const c = new THREE.Group();
+    const n = 4 + Math.floor(rnd() * 3);
+    for (let k = 0; k < n; k++) {
+      const p = new THREE.Mesh(new THREE.SphereGeometry(0.22 + rnd() * 0.22, 18, 12), cloudMat);
+      p.castShadow = true;
+      p.position.set((k - n / 2) * 0.24 + rnd() * 0.1, rnd() * 0.08, (rnd() - 0.5) * 0.3);
+      c.add(p);
+    }
+    c.position.set(x, y, z);
+    g.add(c);
+    clouds.push({ c, x, s, o });
+  }
+
+  g.userData.animate = (phi) => {
+    const t = phi / (Math.PI * 2);
+    flame.scale.set(S * (1 + 0.12 * Math.sin(9 * phi)), S * (1 + 0.22 * Math.sin(6 * phi) + 0.1 * Math.sin(13 * phi + 1)), S * (1 + 0.12 * Math.cos(7 * phi)));
+    sails.rotation.z = -2 * phi;
+    turbines.forEach((r, k) => (r.rotation.z = -3 * phi - k * 0.7));
+    flag.rotation.y = 0.35 * Math.sin(3 * phi);
+    for (const { p, k, n, from, rise, drift } of smoke) {
+      const u = (((2 * t + k / n) % 1) + 1) % 1;
+      p.position.set(from.x + drift[0] * u * u, from.y + rise * u, from.z + drift[1] * u);
+      p.scale.setScalar(Math.max(0.001, (0.5 + 1.6 * u) * Math.sin(Math.PI * Math.min(1, u * 1.08))));
+    }
+    train.forEach((car, k) => {
+      const u = (((t - k * 0.05) % 1) + 1) % 1;
+      const p = loopAt(u);
+      const q = loopAt(u + 0.002);
+      car.position.copy(p);
+      car.rotation.y = Math.atan2(-(q.z - p.z), q.x - p.x);
+    });
+    const m = rail.getPointAt(pingpong(2 * phi));
+    maglev.position.set(m.x, m.y + 0.025, m.z);
+    const tg = rail.getTangentAt(pingpong(2 * phi));
+    maglev.rotation.y = Math.atan2(-tg.z, tg.x);
+    const b = sea1.getPointAt(pingpong(phi));
+    boat.position.set(b.x, 0.004 + 0.006 * Math.sin(4 * phi), b.z);
+    const bt = sea1.getTangentAt(pingpong(phi)).multiplyScalar(Math.sin(phi) < 0 ? -1 : 1);
+    boat.rotation.set(0.04 * Math.sin(4 * phi + 1), Math.atan2(-bt.z, bt.x), 0);
+    ship.position.set(AIR_AT.x, AIR_AT.y + 0.04 * Math.sin(phi), AIR_AT.z);
+    ship.rotation.set(0.03 * Math.sin(phi + 0.6), AIR_YAW + 0.05 * Math.sin(phi), 0.02 * Math.sin(2 * phi));
+    ship.userData.prop.rotation.x = 10 * phi;
+    for (const { c, x, s, o } of clouds) {
+      const u = (t + o) % 1;
+      c.position.x = x + 0.9 * (u - 0.5);
+      const k = Math.max(0.001, Math.pow(Math.sin(Math.PI * u), 0.7));
+      c.scale.set(s * k, s * 0.5 * k, s * k);
+    }
+  };
+  g.userData.parts = { airship: ship, AIR_AT, AIR_YAW, clouds };
+  g.userData.camera = { pos: [0.75, 5.4, 4.9], target: [0.35, 0, 0.1], fov: 34 };
+  return g;
+}
+
 // ——— Le copilote du voyage ———
 // Un petit bonhomme d'argile qui accompagne le visiteur, rendu sur fond transparent et posé par-dessus les escales.
 // Dans l'espace (escale 1), il porte la combinaison : son visage se devine derrière la visière de verre doré.
 // Ensuite il la laisse : c'est un bonhomme normal, habillé pour chaque escale (la couleur de la scène, un accessoire
 // tiré du projet). À l'escale 2, il tient encore son casque à la main. Il regarde vers la gauche, là où s'ouvre sa bulle.
-const TENUES = ["espace", "terre", "avion", "paris", "monuments", "route", "maison", "salon", "calendrier", "dossiers"];
+const TENUES = ["espace", "terre", "avion", "ile", "paris", "monuments", "route", "maison", "salon", "calendrier", "dossiers"];
 const SKIN = 0xe9c3a1, HAIR = 0x4a3426;
 const VISOR = { a: 0.33, b: 0.21, y: -0.03 };
 // Le bord de la visière : un superellipse (coins arrondis), |x/a|⁴ + |y/b|⁴ = 1.
@@ -1063,6 +1606,7 @@ function copilotHead(M) {
 const WARDROBE = {
   terre: { top: 0xcdb48a, sleeves: "long", bottom: 0x8f7d5c, shoes: 0x6b4a33 },
   avion: { top: 0x2f3a4f, sleeves: "long", bottom: 0x2f3a4f, shoes: 0x2b2b2f },
+  ile: { top: 0xe8dcc0, sleeves: "rolled", bottom: 0x5e807b, shoes: 0x6b4a33 },
   paris: { top: "stripes", sleeves: "long", bottom: 0x34405a, shoes: 0x2b2b2f },
   monuments: { top: 0xa9ba9d, sleeves: "short", bottom: 0xd9c9a6, shorts: true, shoes: 0xf1ece4 },
   route: { top: 0xc4664f, sleeves: "short", bottom: 0x2b2b2f, shorts: true, shoes: 0xf1ece4 },
@@ -1294,6 +1838,32 @@ function copilot(M, outfit = "espace", { tether = true } = {}) {
       stripe.rotation.x = Math.PI / 2;
       arm.elbow.add(stripe);
     }
+  }
+  if (outfit === "ile") {
+    // Ceionia : le bâtisseur du village. Chapeau de paille au ruban d'eau turquoise, salopette, et dans la main une
+    // maison du jeu, au toit de laiton.
+    const straw = soft(0xe3c98f);
+    hat.add(mesh(new THREE.CylinderGeometry(0.27, 0.32, 0.18, 48), straw, 0, 0.44, 0));
+    hat.add(mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.025, 64), straw, 0, 0.34, 0));
+    hat.add(mesh(new THREE.CylinderGeometry(0.322, 0.322, 0.05, 48, 1, true), soft(TINT.ile), 0, 0.375, 0));
+    hat.rotation.set(-0.08, 0, 0.12);
+    const denim = tinted(0x5e807b, 0.8);
+    fig.add(mesh(new RoundedBoxGeometry(0.3, 0.2, 0.04, 2, 0.015), denim, 0, -0.07, FRONT - 0.005));
+    for (const sx of [-1, 1]) {
+      const strap = mesh(new RoundedBoxGeometry(0.05, 0.26, 0.02, 1, 0.008), denim, sx * 0.12, 0.12, FRONT - 0.002);
+      strap.rotation.z = sx * 0.12;
+      fig.add(strap);
+      fig.add(mesh(new THREE.SphereGeometry(0.022, 12, 10), brass, sx * 0.11, 0.01, FRONT + 0.012));
+    }
+    const model = new THREE.Group();
+    model.add(mesh(new RoundedBoxGeometry(0.22, 0.15, 0.18, 2, 0.02), M.clay, 0, -0.02, 0));
+    const roofTop = mesh(new THREE.ConeGeometry(0.18, 0.12, 4), brass, 0, 0.115, 0);
+    roofTop.rotation.y = Math.PI / 4;
+    roofTop.scale.set(1.05, 1, 0.9);
+    model.add(roofTop);
+    model.add(mesh(new RoundedBoxGeometry(0.05, 0.08, 0.01, 1, 0.004), M.ink, 0.03, -0.055, 0.092));
+    model.scale.setScalar(1.45);
+    hold(model, new THREE.Euler(0, 0.6, 0.1));
   }
   if (outfit === "paris") {
     // Métro Pathfinder : le Parisien. Béret, marinière, foulard rouge et baguette.
@@ -1692,6 +2262,10 @@ const SCENES = {
     g.userData.parts = { clouds, wing: w, sky, shade };
     g.userData.camera = { pos: [-0.75, 0.3, 2.5], target: [0, -0.05, -0.4], fov: 40 };
     return g;
+  },
+  // 011 Ceionia : l'île vue du ciel, ses six âges ; le dirigeable de laiton (à cliquer). Voir ileScene.
+  ile(M) {
+    return ileScene(M);
   },
   // 002 Métro Pathfinder : Paris vu du ciel, la Seine, le métro, le plus court chemin ; les toits de zinc
   paris(M) {
@@ -2342,7 +2916,7 @@ const SCENES = {
       c.fillText("Index", 34, 134);
       c.fillStyle = "#9A8F84";
       c.font = "bold 19px 'Courier New', monospace";
-      c.fillText(`10 ESCALES / STOPS · ${INDEX_LIST.length} PROJETS`, 34, 190);
+      c.fillText(`${INDEX_LIST.length} ESCALES / STOPS · ${INDEX_LIST.length} PROJETS`, 34, 190);
       c.fillStyle = "#F7F1E6";
       c.font = "italic 64px Georgia, serif";
       c.fillText("CR", 506, 146);

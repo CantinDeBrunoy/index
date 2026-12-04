@@ -34,6 +34,7 @@ const MAGELLAN_URL = workersDev("magellan");
 const CANCIONERO_URL = workersDev("cancionero");
 const TONALLI_URL = "https://teinte-du-jour-eight.vercel.app";
 const GYM_PICKER_URL = workersDev("gym-picker");
+const CEIONIA_URL = workersDev("ceionia");
 /**
  * La page de Hublot est servie par le Worker « hublot » (connexion du propriétaire, clé GitHub côté
  * serveur), mais le cron et les données restent dans l'ancien dépôt jusqu'à la bascule : variable
@@ -201,5 +202,20 @@ export const PROJECTS = [
     },
     stack: ["pnpm", "Turborepo", "Astro", "TypeScript", "GitHub Actions", "Cloudflare Workers"],
     links: { demo: PORTFOLIO_URL, code: MONOREPO_URL },
+  },
+  {
+    // Un dépôt à part (github.com/CantinDeBrunoy/Ceionia), déployé par son propre workflow : pas de dossier dans apps/.
+    slug: "ceionia",
+    name: "Ceionia",
+    started: "2026-10",
+    kind: "web",
+    badges: ["ia"],
+    host: "Cloudflare Workers",
+    pitch: {
+      fr: "Un jeu de gestion en 3D dans le navigateur, où l'on fait grandir un village de la Préhistoire jusqu'à la fusée qui part coloniser une autre planète.",
+    },
+    stack: ["TypeScript", "three.js", "Vite", "Vitest", "Web Audio", "Cloudflare Workers", "D1"],
+    links: { demo: CEIONIA_URL, code: `${GITHUB_URL}/Ceionia` },
+    monitors: httpMonitor(CEIONIA_URL),
   },
 ] as const satisfies readonly ProjectInput[];

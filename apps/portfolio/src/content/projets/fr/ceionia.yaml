@@ -1,0 +1,62 @@
+# Ceionia, la fiche en français. Écrite le 4 décembre 2026 d'après le dépôt du jeu (README, docs/, tests/) ; « why » est un brouillon, à relire par Cantin.
+# Les écrans : le jeu en ligne à 1440 × 900, chargé avec deux sauvegardes du dépôt du jeu (.claude/navires/sauv/auteur.json, .claude/sauvegarde-usine.json), son coupé et mesure d'audience refusée.
+why: "J'ai toujours aimé les jeux où l'on bâtit un village et où on le regarde vivre. Je voulais savoir si j'étais capable d'en faire un moi-même, en 3D, qui se joue dans le navigateur sans rien installer."
+features:
+  - title: "Six âges"
+    text: "Le village commence par quelques huttes autour d'un feu de camp. Quand il a assez d'habitants et les bons bâtiments, le joueur décide de passer à l'âge suivant, et tout le village change d'aspect sous ses yeux. Le dernier âge se termine par une fusée qui part coloniser une autre planète."
+  - title: "Le grand choix"
+    text: "À la fin de l'Antiquité, le jeu pose une question. On peut ouvrir le portail des Enfers, partir explorer les îles voisines, ou ne faire ni l'un ni l'autre. Chaque voie a sa propre histoire, et celle qu'on n'a pas prise reste possible plus tard."
+  - title: "Un village qui vit"
+    text: "Chaque habitant a un nom, un métier et une maison, et il dit ce qui lui manque. Les saisons passent, la météo change, le vent fait tourner les éoliennes, et des équipes partent en expédition loin du village."
+choices:
+  - title: "Presque tout est fabriqué par le code"
+    text: "Les bâtiments, le relief, les cultures et les sons sont créés par le code, avec three.js, une bibliothèque qui affiche de la 3D dans le navigateur. Les arbres, les rochers et les animaux sont des modèles gratuits, la plupart de Quaternius."
+  - title: "Fluide sur un ordinateur ordinaire"
+    text: "Les objets qui se répètent, comme les arbres, sont dessinés d'un seul coup, et ceux qui sont loin sont simplifiés. Si l'ordinateur peine, le jeu baisse tout seul la qualité de l'image. L'écran de chargement prépare les effets visuels avant la partie, pour qu'elle ne saccade pas au début."
+  - title: "Des parties qui survivent aux mises à jour"
+    text: "La partie est enregistrée dans le navigateur toutes les 15 secondes, et on peut l'exporter dans un fichier. Une ancienne sauvegarde se charge encore après chaque nouvelle version du jeu."
+screens:
+  - image: "village"
+    title: "Le village"
+    text: "Un village au Moyen Âge, avec son église, son marché et, de l'autre côté du pont, son château. En haut, l'âge, les réserves et les habitants. En bas, la barre de construction."
+    alt: "Un village médiéval de Ceionia vu d'en haut, avec ses maisons à colombages, son église, son marché et un château relié par un pont, et l'interface du jeu autour."
+  - image: "archipel"
+    title: "Le conflit des deux îles"
+    text: "Après le grand choix, on peut prendre parti entre deux îles voisines, par la guerre ou par la paix. Chaque âge en écrit un chapitre."
+    alt: "La fenêtre « La voie de la guerre », avec les Jadéens contre les Sablais : les éclaireurs déjà envoyés, puis la bataille du bras de mer à préparer."
+  - image: "futur"
+    title: "L'âge futuriste"
+    text: "Une autre partie, arrivée au dernier âge. Les huttes du début sont devenues des tours, et les places ont des arbres de toutes les couleurs."
+    alt: "Une ville de l'âge futuriste dans Ceionia, avec des tours, des routes et des places rondes plantées d'arbres colorés."
+architecture:
+  intro: "Il n'y a pas de serveur de jeu, tout tourne dans le navigateur du joueur. Un Worker Cloudflare sert les fichiers du jeu et range un signal anonyme qui me dit combien de personnes jouent, et jusqu'à quel âge elles vont."
+  groups:
+    - { label: "Dans le navigateur", from: [1, 2], to: [1, 3] }
+    - { label: "Cloudflare", from: [2, 2], to: [3, 2] }
+  nodes:
+    - { id: "jeu", at: [1, 2], kind: "app", title: "Le jeu", text: "three.js pour la 3D, Web Audio pour les sons, construit avec Vite." }
+    - { id: "local", at: [1, 3], kind: "data", title: "localStorage", text: "La partie, enregistrée toutes les 15 secondes." }
+    - { id: "actions", at: [2, 1], kind: "job", title: "GitHub Actions", text: "À chaque push, les tests, la construction, puis la mise en ligne." }
+    - { id: "worker", at: [2, 2], kind: "server", title: "Worker ceionia", text: "Sert les fichiers du jeu et reçoit le signal anonyme." }
+    - { id: "d1", at: [3, 2], kind: "data", title: "Cloudflare D1", text: "Le temps de jeu et l'âge atteint, sans adresse IP, gardés 13 mois." }
+    - { id: "bo", at: [2, 3], kind: "app", title: "La page de suivi", text: "Les chiffres de la mesure d'audience, réservés à mon compte." }
+    - { id: "github", at: [3, 3], kind: "ext", title: "GitHub", text: "La connexion : il dit si c'est bien moi." }
+  links:
+    - { from: "jeu", to: "local", label: "la partie", both: true }
+    - { from: "jeu", to: "worker", label: "les fichiers, le signal", both: true }
+    - { from: "actions", to: "worker", label: "mise en ligne" }
+    - { from: "worker", to: "d1", label: "les visites", both: true }
+    - { from: "bo", to: "worker", label: "les chiffres", both: true }
+    - { from: "bo", to: "github", label: "est-ce bien moi ?" }
+crew:
+  title: "Seul à bord"
+  text: "Un jeu à moi, construit seul en un mois avec l'aide de Claude Code. Les règles du jeu, et chaque décision que j'ai prise en route, sont écrites dans une documentation interne."
+  log:
+    - title: "Période"
+      text: "Du 30 octobre au 28 novembre 2026. La version bêta 0.0.2 est en ligne."
+    - title: "Méthode"
+      text: "Plus de 1 300 commits, et 48 documents qui décrivent chaque partie du jeu et les décisions prises."
+    - title: "Qualité"
+      text: "Environ 1 500 tests Vitest, l'outil qui lance les tests automatiques, répartis dans 204 fichiers."
+    - title: "Mise en ligne"
+      text: "À chaque push, GitHub Actions lance les tests et la construction, puis met le jeu en ligne sur un Worker Cloudflare."

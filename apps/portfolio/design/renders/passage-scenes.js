@@ -22,6 +22,8 @@ const PASSAGES = {
   terre: { kind: "sprites", loop: 24, cycle: 4, end: 4.35, dive: 3.55 },
   // Désactivé (Cantin, 2026-10-13) : le Hublot plonge tout de suite, sans traverser les nuages.
   avion: { kind: "clip", loop: 8, starts: 8, dive: 1.35, off: true },
+  // Le dirigeable s'éloigne au-dessus de la mer, vers le haut à droite : on plonge là où il disparaît.
+  ile: { kind: "clip", loop: 8, starts: 8, dive: 1.35, origin: [3.2, 1.2, -1.9] },
   paris: { kind: "clip", loop: 4, starts: 8, dive: 1.2 },
   monuments: { kind: "clip", loop: 4, starts: 8, dive: 1.35, origin: [1.3, 2.35, -6] },
   route: { kind: "clip", loop: 8, starts: 8, dive: 1.4 },
@@ -450,6 +452,29 @@ clipPassage("avion", (M, g, { clouds, sky }) => {
     bank.visible = up > 0;
     for (const { o, p, drift } of puffs) o.position.set(p.x + drift * t, p.y - 6.5 + 7.2 * up, p.z);
     bank.rotation.z = tilt;
+  };
+});
+
+// ——— 011 → 002 : le dirigeable part vers Paris ———
+// Il tourne le nez vers le large, son hélice s'emballe, et il file au-dessus de la mer en prenant de la hauteur,
+// jusqu'à se fondre au loin ; on plonge alors vers Paris, là où il a disparu.
+clipPassage("ile", (M, g, { airship, AIR_AT, AIR_YAW }) => {
+  const ARRIVE = 1.8;
+  const end = new THREE.Vector3(...PASSAGES.ile.origin);
+  const head = new THREE.Vector3(Math.cos(AIR_YAW), 0, -Math.sin(AIR_YAW));
+  const fly = arcLength(bezier3(AIR_AT.clone(), AIR_AT.clone().addScaledVector(head, 0.9).add(new THREE.Vector3(0, 0.08, 0)), end.clone().add(new THREE.Vector3(-0.35, -0.12, 0.8)), end));
+  const prop = airship.userData.prop;
+  return (t) => {
+    // Sa place dans la boucle au départ (posée par la scène) : l'écart au chemin s'efface en une demi-seconde.
+    const from = airship.position.clone().sub(AIR_AT);
+    const yaw0 = airship.rotation.y;
+    const f = span(t, 0.05, ARRIVE);
+    const d = fly.L * Math.pow(f, 1.8);
+    const dir = fly.dirAlong(Math.max(0.02, d));
+    airship.position.copy(fly.along(d)).addScaledVector(from, 1 - ease.inOut(span(t, 0, 0.5)));
+    airship.rotation.set(0, mix(yaw0, Math.atan2(-dir.z, dir.x), ease.inOut(span(t, 0, 0.55))), 0.12 * ease.inOut(span(t, 0.15, 0.7)));
+    airship.scale.setScalar(0.92 * (1 - 0.7 * ease.in(span(t, 0.9, ARRIVE))));
+    prop.rotation.x += 30 * t * t;
   };
 });
 

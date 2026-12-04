@@ -19,6 +19,7 @@ export const CHIP_FOCUS: Record<string, { x: number; y: number; zoom: number }> 
   espace: { x: 36, y: 44, zoom: 2 },
   terre: { x: 38, y: 47, zoom: 1.5 },
   avion: { x: 51, y: 47, zoom: 1.5 },
+  ile: { x: 55, y: 47, zoom: 1.4 },
   route: { x: 50, y: 49, zoom: 1.4 },
   salon: { x: 46, y: 69, zoom: 1.8 },
   calendrier: { x: 56, y: 38, zoom: 2 },

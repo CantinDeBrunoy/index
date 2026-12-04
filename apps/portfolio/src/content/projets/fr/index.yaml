@@ -16,7 +16,7 @@ choices:
     text: "Supabase met en veille les bases qui ne servent pas, alors une tâche planifiée chez Cloudflare lui envoie régulièrement une vraie requête. Et si GitHub suspend une tâche du dépôt, un ticket me prévient pour que je la relance."
 video:
   src: "/demos/index.mp4"
-  caption: "Le décollage avec Adam, les escales une à une, la fiche de Tonalli, le carnet et ses apps en ligne, puis la dixième escale. Mets le son, il y a de la musique."
+  caption: "Le décollage avec Adam, les escales une à une, la fiche de Tonalli, le carnet et ses apps en ligne, puis l'escale d'INDEX. Mets le son, il y a de la musique."
   width: 1920
   height: 1080
   rate: 1
@@ -24,10 +24,10 @@ screens:
   - image: "escale"
     title: "Le voyage"
     text: "Chaque projet est une escale, avec une scène en 3D et une phrase d'accroche. On choisit ensuite d'ouvrir sa fiche ou de passer à l'escale suivante. Ici, celle d'INDEX."
-    alt: "L'escale d'INDEX sur ordinateur : un dossier ouvert sur le sommaire des dix projets, et le bouton « Faire connaissance »."
+    alt: "L'escale d'INDEX sur ordinateur : un dossier ouvert sur le sommaire de tous les projets, et le bouton « Faire connaissance »."
   - image: "carnet"
     title: "Le carnet"
-    text: "Les dix projets dans l'ordre et, en haut, les apps à ouvrir. Un point vert signale celles qui répondent, d'après les vérifications du Worker du site."
+    text: "Tous les projets dans l'ordre et, en haut, les apps à ouvrir. Un point vert signale celles qui répondent, d'après les vérifications du Worker du site."
     alt: "Le carnet de voyage : les raccourcis des six apps en ligne, « statut vérifié il y a 3 min », et la liste des projets."
   - image: "a-propos"
     title: "À propos"

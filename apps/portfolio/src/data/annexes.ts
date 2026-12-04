@@ -71,7 +71,8 @@ export const NOT_FOUND: Record<Lang, NotFoundStrings> = {
  * aucun formulaire.
  * La rubrique « Les apps » suit le relevé du 19 octobre 2026 (comptes, stockage, services tiers de chaque app) :
  * la revoir quand une app change de service, et « Hublot » suppose que les visiteurs y voient la démo
- * (apps/hublot/docs/app.js, state.demo).
+ * (apps/hublot/docs/app.js, state.demo). Ceionia, ajouté le 4 décembre 2026, suit docs/mesure-audience.md de son
+ * propre dépôt (le signal /api/ping, D1, 13 mois, refus dans Paramètres › Divers) : le revoir si la mesure change.
  */
 
 const mail = `<a href="mailto:${EMAIL}">${EMAIL}</a>`;
@@ -128,6 +129,7 @@ export const LEGAL: Record<Lang, LegalStrings> = {
           "<strong>Magellan</strong>, <strong>Cancionero</strong> et <strong>Galactic Escape</strong> n'ont pas de compte. Ce que vous y faites reste dans votre navigateur. Quelques demandes partent quand même vers d'autres sites. Magellan cherche les villes chez Open-Meteo et charge son globe et ses drapeaux depuis d'autres serveurs. Cancionero envoie le mot à traduire à MyMemory et la chanson recherchée à LRCLIB. Galactic Escape charge sa police chez Google Fonts.",
           "<strong>gym-picker</strong> ne montre qu'une démo dans le navigateur, avec des salles et une position inventées, et rien n'en est envoyé. Une fois installée comme une app, elle envoie la position à son serveur, qui la transmet à TomTom pour calculer les temps de trajet. Le serveur ne la garde pas.",
           "<strong>Hublot</strong> ne montre qu'une démo aux visiteurs, et rien n'en est envoyé.",
+          "<strong>Ceionia</strong> n'a pas de compte, et votre partie reste dans votre navigateur. Pendant que vous jouez, le jeu envoie à son propre serveur un signal anonyme : un identifiant tiré au hasard, le temps de jeu, l'âge atteint, la langue et la version du jeu. Ni nom, ni contenu de la partie, ni adresse IP n'y sont gardés, et ces chiffres sont effacés au bout de 13 mois. Vous pouvez refuser cette mesure dans les paramètres du jeu. Ses polices sont servies par le jeu lui-même.",
         ],
       ],
       [
@@ -140,7 +142,7 @@ export const LEGAL: Record<Lang, LegalStrings> = {
     ],
     creditsLabel: "Crédits",
     repainted: "Tous les modèles sont repeints dans la matière du voyage.",
-    updated: "Mise à jour le 25 octobre 2026",
+    updated: "Mise à jour le 4 décembre 2026",
   },
   en: {
     pageTitle: "Legal notice",
@@ -177,6 +179,7 @@ export const LEGAL: Record<Lang, LegalStrings> = {
           "<strong>Magellan</strong>, <strong>Cancionero</strong> and <strong>Galactic Escape</strong> have no accounts. What you do there stays in your browser. A few requests still go to other sites. Magellan looks up cities with Open-Meteo and loads its globe and flags from other servers. Cancionero sends the word to translate to MyMemory and the song you search for to LRCLIB. Galactic Escape loads its font from Google Fonts.",
           "<strong>gym-picker</strong> only shows a demo in the browser, with made-up gyms and a made-up position, and nothing is sent from it. Once installed as an app, it sends the position to its server, which passes it to TomTom to work out travel times. The server doesn't keep it.",
           "<strong>Hublot</strong> only shows visitors a demo, and nothing is sent from it.",
+          "<strong>Ceionia</strong> has no accounts, and your game stays in your browser. While you play, the game sends its own server an anonymous signal: an identifier drawn at random, the playing time, the age reached, the language and the game version. No name, no game content and no IP address are kept, and these figures are deleted after 13 months. You can turn this measurement off in the game's settings. Its fonts are served by the game itself.",
         ],
       ],
       [
@@ -189,6 +192,6 @@ export const LEGAL: Record<Lang, LegalStrings> = {
     ],
     creditsLabel: "Credits",
     repainted: "Every model is repainted in the journey's own materials.",
-    updated: "Updated on 25 October 2026",
+    updated: "Updated on 4 December 2026",
   },
 };

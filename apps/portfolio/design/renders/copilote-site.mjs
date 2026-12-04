@@ -14,8 +14,10 @@ const sharp = createRequire(pathToFileURL(join(portfolio, "package.json")))("sha
 const out = join(portfolio, "public", "voyage", "copilote");
 await mkdir(out, { recursive: true });
 
-const TENUES = ["espace", "terre", "avion", "paris", "monuments", "route", "maison", "salon", "calendrier", "dossiers"];
-const files = [...TENUES.map((t) => [`tenue-${t}-site.webp`, t]), ["tenue-espace-accueil.webp", "accueil"]];
+const TENUES = ["espace", "terre", "avion", "ile", "paris", "monuments", "route", "maison", "salon", "calendrier", "dossiers"];
+// `node copilote-site.mjs ile` : seulement ces tenues (sans argument, toutes et l'accueil).
+const only = process.argv.slice(2);
+const files = [...TENUES.map((t) => [`tenue-${t}-site.webp`, t]), ["tenue-espace-accueil.webp", "accueil"]].filter(([, name]) => !only.length || only.includes(name));
 for (const [src, name] of files) {
   const from = join(here, "anim", src);
   await copyFile(from, join(out, `${name}.webp`));

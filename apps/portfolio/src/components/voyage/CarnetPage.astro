@@ -6,7 +6,7 @@
  * En tête, le hub : une pastille par app, qui l'ouvre directement, avec son statut vérifié en direct
  * (scripts/app-status.ts, d'après /api/status). Sur téléphone, les pastilles défilent sur une ligne.
  * Les vignettes sont les images fixes des scènes (public/voyage/stills) : un carnet de cartes postales, et
- * une page légère, là où les dix boucles animées pèseraient près de 6 Mo. Les pastilles prennent l'image
+ * une page légère, là où les boucles animées des escales pèseraient près de 6 Mo. Les pastilles prennent l'image
  * du téléphone, cadrée sur l'objet de l'escale.
  * Sur grand écran (1 280 px et plus), la page s'élargit : le titre et les raccourcis côte à côte, puis les
  * escales en liste, et à côté la démo de celle qu'on a choisie, en grand, avec son accroche et ses liens
@@ -473,7 +473,7 @@ const statusStrings = { states, checking, online, asleep, offline, checkedNow, c
   .atlas__media video.is-on {
     opacity: 1;
   }
-  /* Les textes des dix escales, superposés : le plus long donne la hauteur, rien ne saute d'une escale à
+  /* Les textes des escales, superposés : le plus long donne la hauteur, rien ne saute d'une escale à
      l'autre. Sous la scène, l'essentiel seulement : le lieu, le nom, le type, deux lignes d'accroche, les liens. */
   .atlas__panels {
     display: grid;

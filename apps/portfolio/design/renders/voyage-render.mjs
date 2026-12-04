@@ -17,7 +17,7 @@ const { chromium } = createRequire(pathToFileURL(join(process.env.REPO_DIR, "pac
 const MODE = process.env.MODE ?? "shot";
 const ACCENT = 0xb08a4f;
 const BG = {
-  espace: "#0B0C14", depart: "#0B0C14", terre: "#10131C", avion: "#DCE9F0", paris: "#DCE3EA", monuments: "#E0E8DA",
+  espace: "#0B0C14", depart: "#0B0C14", terre: "#10131C", avion: "#DCE9F0", ile: "#9ACEC7", paris: "#DCE3EA", monuments: "#E0E8DA",
   route: "#F2DFD3", maison: "#F1E7DA", salon: "#F3D5B5", tonalliA: "#D8C2C6", tonalliB: "#D8C2C6", calendrier: "#D8C2C6",
   passeport: "#0E1018", dossiers: "#E6D5B8", bagage: "#121522", astronaute: "#0B0C14",
   "dossiers-ferme": "#E6D5B8",
@@ -37,6 +37,8 @@ const LOOPS = {
   // Le magasin : 8 s, comme la route ; le caddie y fait un aller-retour.
   magasin: [96, 8000, 76],
   terre: [144, 24000, 45], passeport: [120, 6000, 72], espace: [360, 24000], avion: [120, 8000], route: [120, 8000],
+  // L'île de Ceionia : 8 s, pour que le train, le moulin et les nuages restent lents.
+  ile: [120, 8000],
   // Le départ : l'espace d'avant le décollage, sans la fusée (decollage-scenes.js).
   depart: [360, 24000],
   "decollage-pied": [24, 1000], "decollage-echelle": [60, 2500], "decollage-trappe": [24, 1000], "decollage-envol": [324, 13500],
@@ -87,6 +89,8 @@ const BOXES = {
   depart: [0.06, 0.1, 0.76, 0.66],
   terre: [0.22, 0.06, 0.94, 0.92],
   avion: [0.24, -0.04, 0.8, 1.02],
+  // L'île : ses six âges et le dirigeable, à droite.
+  ile: [0.15, 0.14, 0.96, 0.86],
   paris: [0.12, 0.1, 0.96, 0.94],
   // Visit Match : plus de marge autour de la tour et de l'arc (Cantin trouvait l'escale encore trop serrée).
   monuments: [0.09, -0.04, 0.91, 1.0],
