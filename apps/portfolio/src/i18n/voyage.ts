@@ -60,7 +60,7 @@ export type TabKey = (typeof TABS)[number];
 const fr = {
   siteTitle: "INDEX — Cantin Roquier",
   siteDescription:
-    "Le portfolio et le hub de Cantin Roquier, ingénieur développeur : chaque app s'ouvre d'ici, chaque projet a sa fiche.",
+    "Le portfolio et le hub de Cantin Roquier, développeur fullstack et mobile : chaque app s'ouvre d'ici, chaque projet a sa fiche.",
   skip: "Aller au contenu",
   tabsAria: "Le site",
   tabs: { voyage: "Le voyage", projets: "Les projets", apropos: "À propos de moi" },
@@ -89,7 +89,7 @@ type Strings = { [K in keyof typeof fr]: (typeof fr)[K] extends string ? string 
 const en: Strings = {
   siteTitle: "INDEX — Cantin Roquier",
   siteDescription:
-    "Cantin Roquier's portfolio and hub, a software engineer: every app opens from here, every project has its page.",
+    "Cantin Roquier's portfolio and hub, a full-stack and mobile developer: every app opens from here, every project has its page.",
   skip: "Skip to content",
   tabsAria: "Site",
   tabs: { voyage: "The journey", projets: "Projects", apropos: "About me" },
